@@ -43,7 +43,7 @@ export default function HomePage() {
             variants={itemVariants}
             style={{ margin: '24px 0 0', maxWidth: '54ch', fontSize: 'clamp(15px, 1.8vw, 17px)', lineHeight: 1.55, textWrap: 'pretty' }}
           >
-            I build agentic AI pipelines, RAG systems and the full-stack apps around them — and I model and animate in Blender when the day is done. Currently reading Software Engineering at COMSATS, Wah Campus.
+            I build agentic AI pipelines, RAG systems and the full-stack apps around them — and I model and animate in Blender when the day is done. Currently enrolled in Software Engineering at COMSATS, Wah Campus.
           </motion.p>
           <motion.div variants={itemVariants} style={{ display: 'flex', gap: '12px', marginTop: '30px', flexWrap: 'wrap' }}>
             <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
