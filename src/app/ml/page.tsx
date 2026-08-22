@@ -81,35 +81,35 @@ const ML_PROJECTS: MLProject[] = [
 export default function MLPage() {
   return (
     <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
-      <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: '28px', flexWrap: 'wrap', padding: '34px 44px 24px' }}>
+      <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: '24px', flexWrap: 'wrap', padding: 'clamp(24px, 4.5vw, 34px) var(--page-pad-x) 24px' }}>
         <div>
           <div style={{ fontSize: '10px', letterSpacing: '.14em', textTransform: 'uppercase', fontWeight: 800, color: 'var(--color-accent-700)' }}>
             Machine Learning · 6 projects
           </div>
-          <h1 style={{ margin: '14px 0 0', fontSize: 'clamp(36px, 5vw, 52px)', letterSpacing: '-.025em', lineHeight: 0.95 }}>
+          <h1 style={{ margin: '14px 0 0', fontSize: 'clamp(32px, 5vw, 52px)', letterSpacing: '-.025em', lineHeight: 0.95 }}>
             Models, benchmarked
             <br />
             and deployed.
           </h1>
         </div>
-        <p style={{ maxWidth: '44ch', fontSize: '14px', opacity: 0.78, margin: 0 }}>
+        <p style={{ maxWidth: '44ch', fontSize: '14px', opacity: 0.78, margin: 0, textWrap: 'pretty' }}>
           I don&apos;t stop at a notebook. Every model here was benchmarked against alternatives, tuned, then put behind an endpoint where the numbers had to hold.
         </p>
       </div>
 
       <div style={{ height: '2px', background: 'var(--color-divider)' }}></div>
 
-      <div style={{ padding: '8px 44px 46px' }}>
+      <div style={{ padding: '8px var(--page-pad-x) 46px' }}>
         {ML_PROJECTS.map((item, idx) => {
           const TagClass = item.tagType === 'accent' ? 'tag tag-accent' : item.tagType === 'outline' ? 'tag tag-outline' : 'tag tag-neutral';
 
           const content = (
             <motion.div whileHover={{ x: 6 }} transition={{ duration: 0.2 }}>
-              <div style={{ display: 'flex', alignItems: 'baseline', gap: '14px', flexWrap: 'wrap' }}>
+              <div style={{ display: 'flex', alignItems: 'baseline', gap: '12px', flexWrap: 'wrap' }}>
                 <span style={{ fontSize: '10px', letterSpacing: '.14em', fontWeight: 800, opacity: 0.4 }}>
                   {item.num}
                 </span>
-                <span style={{ fontSize: '23px', fontWeight: 800, fontFamily: 'var(--font-heading)' }}>
+                <span style={{ fontSize: 'clamp(19px, 2.5vw, 23px)', fontWeight: 800, fontFamily: 'var(--font-heading)' }}>
                   {item.title}
                 </span>
                 <span className={TagClass}>{item.tag}</span>
@@ -136,7 +136,7 @@ export default function MLPage() {
                 rel="noopener noreferrer"
                 style={{
                   display: 'block',
-                  padding: '24px 0',
+                  padding: '20px 0',
                   borderBottom: '1px solid var(--color-divider)',
                   color: 'inherit',
                   textDecoration: 'none'
@@ -158,7 +158,7 @@ export default function MLPage() {
                 href={item.href}
                 style={{
                   display: 'block',
-                  padding: '24px 0',
+                  padding: '20px 0',
                   borderBottom: '1px solid var(--color-divider)',
                   color: 'inherit',
                   textDecoration: 'none'

@@ -90,29 +90,29 @@ export default function ThreeDPage() {
 
   return (
     <>
-      <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: '28px', flexWrap: 'wrap', padding: '34px 44px 24px' }}>
+      <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: '24px', flexWrap: 'wrap', padding: 'clamp(24px, 4.5vw, 34px) var(--page-pad-x) 24px' }}>
         <div>
           <div style={{ fontSize: '10px', letterSpacing: '.14em', textTransform: 'uppercase', fontWeight: 800, color: 'var(--color-accent-700)' }}>
             3D Generalist · Blender · Fiverr since 2021
           </div>
-          <h1 style={{ margin: '14px 0 0', fontSize: 'clamp(36px, 5vw, 52px)', letterSpacing: '-.025em', lineHeight: 0.95 }}>
+          <h1 style={{ margin: '14px 0 0', fontSize: 'clamp(32px, 5vw, 52px)', letterSpacing: '-.025em', lineHeight: 0.95 }}>
             Eight models,
             <br />
             one viewport.
           </h1>
         </div>
-        <p style={{ maxWidth: '44ch', fontSize: '14px', opacity: 0.78, margin: 0 }}>
+        <p style={{ maxWidth: '44ch', fontSize: '14px', opacity: 0.78, margin: 0, textWrap: 'pretty' }}>
           Drag to orbit, scroll to zoom. Every model loads with its own handler — elastic damping, turntable, or an exploded view for the assemblies. Automotive, cosmetic, tech and hard-surface work for clients worldwide.
         </p>
       </div>
 
       <div style={{ height: '2px', background: 'var(--color-divider)' }}></div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 292px' }}>
+      <div className="three-d-split">
         <div>
           <div
             style={{
-              height: 'min(56vh, 480px)',
+              height: 'clamp(300px, 48vh, 480px)',
               background: 'var(--color-surface)',
               position: 'relative',
               display: 'grid',
@@ -122,11 +122,11 @@ export default function ThreeDPage() {
               overflow: 'hidden'
             }}
           >
-            <div style={{ textAlign: 'center', userSelect: 'none' }}>
+            <div style={{ textAlign: 'center', userSelect: 'none', padding: '20px' }}>
               <div
                 style={{
-                  width: '168px',
-                  height: '168px',
+                  width: 'clamp(130px, 20vw, 168px)',
+                  height: 'clamp(130px, 20vw, 168px)',
                   border: wireframe ? '2px dashed var(--color-accent)' : '2px solid var(--color-divider)',
                   margin: '0 auto',
                   display: 'grid',
@@ -138,8 +138,8 @@ export default function ThreeDPage() {
               >
                 <div
                   style={{
-                    width: '96px',
-                    height: '96px',
+                    width: 'clamp(70px, 12vw, 96px)',
+                    height: 'clamp(70px, 12vw, 96px)',
                     border: '1px solid var(--color-divider)',
                     transform: `rotate(${rotationDegree}deg)`,
                     transition: 'transform 0.4s ease',
@@ -155,16 +155,16 @@ export default function ThreeDPage() {
               </div>
             </div>
 
-            <div style={{ position: 'absolute', left: '18px', top: '18px', display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+            <div style={{ position: 'absolute', left: '16px', top: '16px', display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
               <span className="tag tag-outline">{HANDLERS[handlerIdx]}</span>
               <span className="tag tag-neutral">{activeModel.tris}</span>
             </div>
 
-            <div style={{ position: 'absolute', right: '18px', top: '18px', fontSize: '10px', letterSpacing: '.14em', textTransform: 'uppercase', fontWeight: 800, opacity: 0.45 }}>
+            <div style={{ position: 'absolute', right: '16px', top: '16px', fontSize: '10px', letterSpacing: '.14em', textTransform: 'uppercase', fontWeight: 800, opacity: 0.45 }}>
               {String(selectedIdx + 1).padStart(2, '0')} / 08
             </div>
 
-            <div style={{ position: 'absolute', right: '18px', bottom: '18px', display: 'flex', gap: '8px' }}>
+            <div style={{ position: 'absolute', right: '16px', bottom: '16px', display: 'flex', gap: '8px' }}>
               <button
                 type="button"
                 className="btn btn-icon btn-secondary"
@@ -208,11 +208,11 @@ export default function ThreeDPage() {
 
           <div style={{ height: '2px', background: 'var(--color-divider)' }}></div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '18px', padding: '16px 26px', flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '14px', padding: '14px var(--page-pad-x)', flexWrap: 'wrap' }}>
             <span style={{ fontSize: '10px', letterSpacing: '.14em', textTransform: 'uppercase', fontWeight: 800, opacity: 0.5 }}>
               Handler
             </span>
-            <div className="seg">
+            <div className="seg" style={{ flexWrap: 'wrap' }}>
               {HANDLERS.map((h, i) => (
                 <button
                   key={h}
@@ -237,9 +237,9 @@ export default function ThreeDPage() {
 
           <div style={{ height: '2px', background: 'var(--color-divider)' }}></div>
 
-          <div style={{ padding: '24px 26px 30px' }}>
+          <div style={{ padding: 'clamp(18px, 3.5vw, 24px) var(--page-pad-x) 30px' }}>
             <div style={{ display: 'flex', alignItems: 'baseline', gap: '12px', flexWrap: 'wrap' }}>
-              <h3 style={{ margin: 0, fontSize: '24px' }}>{activeModel.title}</h3>
+              <h3 style={{ margin: 0, fontSize: 'clamp(20px, 3vw, 24px)' }}>{activeModel.title}</h3>
               <span className="tag tag-accent">{activeModel.category}</span>
             </div>
             <p style={{ fontSize: '14px', opacity: 0.8, margin: '10px 0 0', maxWidth: '74ch', textWrap: 'pretty' }}>
@@ -248,7 +248,7 @@ export default function ThreeDPage() {
           </div>
         </div>
 
-        <div style={{ borderLeft: '2px solid var(--color-divider)' }}>
+        <div className="three-d-sidebar">
           <div style={{ padding: '13px 18px', borderBottom: '1px solid var(--color-divider)', display: 'flex', justifyContent: 'space-between' }}>
             <span style={{ fontSize: '10px', letterSpacing: '.14em', textTransform: 'uppercase', fontWeight: 800, opacity: 0.5 }}>
               Contact sheet
@@ -258,7 +258,7 @@ export default function ThreeDPage() {
             </span>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1px', background: 'var(--color-divider)', padding: '1px' }}>
+          <div className="contact-sheet-items">
             {MODELS.map((m, i) => {
               const isSelected = i === selectedIdx;
               return (
@@ -271,7 +271,7 @@ export default function ThreeDPage() {
                     color: isSelected ? 'var(--footer-ink)' : 'var(--color-text)',
                     aspectRatio: '1',
                     border: 0,
-                    padding: '12px',
+                    padding: 'clamp(8px, 2vw, 12px)',
                     display: 'flex',
                     flexDirection: 'column',
                     justifyContent: 'space-between',
@@ -283,7 +283,7 @@ export default function ThreeDPage() {
                   <span style={{ fontSize: '10px', letterSpacing: '.14em', fontWeight: 800, opacity: 0.75, display: 'block', textAlign: 'left' }}>
                     {String(i + 1).padStart(2, '0')}
                   </span>
-                  <span style={{ fontWeight: 800, fontSize: '12px', display: 'block', textAlign: 'left', lineHeight: 1.2 }}>
+                  <span style={{ fontWeight: 800, fontSize: 'clamp(11px, 1.8vw, 12px)', display: 'block', textAlign: 'left', lineHeight: 1.2 }}>
                     {m.title}
                   </span>
                 </button>

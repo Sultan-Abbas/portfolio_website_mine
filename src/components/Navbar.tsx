@@ -18,32 +18,57 @@ export const Navbar: React.FC = () => {
   ];
 
   return (
-    <header className="nav" style={{ position: 'sticky', top: 0, background: 'var(--color-bg)', zIndex: 20 }}>
-      <Link href="/" className="nav-brand" style={{ color: 'var(--color-text)', textDecoration: 'none' }}>
-        SULTAN ABBAS
-      </Link>
-      {navItems.map((item) => {
-        const isActive = pathname === item.href || (item.href !== '/' && pathname.startsWith(item.href));
-        return (
-          <Link
-            key={item.href}
-            href={item.href}
-            aria-current={isActive ? 'page' : undefined}
-            style={{ color: isActive ? 'var(--color-accent)' : undefined }}
-          >
-            {item.label}
+    <header className="nav-wrapper">
+      <div className="nav">
+        <div className="nav-top-row">
+          <Link href="/" className="nav-brand" style={{ color: 'var(--color-text)', textDecoration: 'none' }}>
+            SULTAN ABBAS
           </Link>
-        );
-      })}
-      <span style={{ width: '1px', height: '18px', background: 'var(--color-divider)' }}></span>
-      <button
-        type="button"
-        className="btn btn-secondary"
-        onClick={toggleTheme}
-        style={{ fontSize: '11px', letterSpacing: '.12em', padding: '5px 10px' }}
-      >
-        {themeLabel}
-      </button>
+          <div className="mobile-only-theme">
+            <button
+              type="button"
+              className="btn btn-secondary"
+              onClick={toggleTheme}
+              style={{ fontSize: '11px', letterSpacing: '.12em', padding: '5px 10px' }}
+              aria-label="Toggle theme"
+            >
+              {themeLabel}
+            </button>
+          </div>
+        </div>
+
+        <nav className="nav-links-scroll" aria-label="Main Navigation">
+          {navItems.map((item) => {
+            const isActive = pathname === item.href || (item.href !== '/' && pathname.startsWith(item.href));
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={isActive ? 'page' : undefined}
+                style={{
+                  color: isActive ? 'var(--color-accent)' : undefined,
+                  padding: '4px 2px'
+                }}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+        </nav>
+
+        <div className="desktop-only-theme">
+          <span style={{ width: '1px', height: '18px', background: 'var(--color-divider)', marginRight: '14px', display: 'inline-block', verticalAlign: 'middle' }}></span>
+          <button
+            type="button"
+            className="btn btn-secondary"
+            onClick={toggleTheme}
+            style={{ fontSize: '11px', letterSpacing: '.12em', padding: '5px 10px' }}
+            aria-label="Toggle theme"
+          >
+            {themeLabel}
+          </button>
+        </div>
+      </div>
     </header>
   );
 };

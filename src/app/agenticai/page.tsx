@@ -173,12 +173,12 @@ export default function AgenticAIPage() {
   return (
     <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
       {/* Page Header */}
-      <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: '28px', flexWrap: 'wrap', padding: '34px 44px 24px' }}>
+      <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: '24px', flexWrap: 'wrap', padding: 'clamp(24px, 4.5vw, 34px) var(--page-pad-x) 24px' }}>
         <div>
           <div style={{ fontSize: '10px', letterSpacing: '.14em', textTransform: 'uppercase', fontWeight: 800, color: 'var(--color-accent-700)' }}>
             Agentic AI &amp; RAG Engineering · IBM Certified
           </div>
-          <h1 style={{ margin: '14px 0 0', fontSize: 'clamp(36px, 5vw, 52px)', letterSpacing: '-.025em', lineHeight: 0.95 }}>
+          <h1 style={{ margin: '14px 0 0', fontSize: 'clamp(32px, 5vw, 52px)', letterSpacing: '-.025em', lineHeight: 0.95 }}>
             Autonomous agents,
             <br />
             deterministic execution.
@@ -192,13 +192,13 @@ export default function AgenticAIPage() {
       <div style={{ height: '2px', background: 'var(--color-divider)' }}></div>
 
       {/* Interactive Agent Simulator */}
-      <div style={{ padding: '28px 44px 34px', background: 'var(--color-surface)' }}>
+      <div style={{ padding: 'clamp(20px, 4vw, 28px) var(--page-pad-x) 34px', background: 'var(--color-surface)' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '16px', flexWrap: 'wrap', marginBottom: '20px' }}>
           <div>
             <div style={{ fontSize: '10px', letterSpacing: '.14em', textTransform: 'uppercase', fontWeight: 800, opacity: 0.55 }}>
               Interactive Live Pipeline Simulator
             </div>
-            <h2 style={{ fontSize: '22px', margin: '4px 0 0' }}>Select an Agent Architecture to Run</h2>
+            <h2 style={{ fontSize: 'clamp(18px, 3vw, 22px)', margin: '4px 0 0' }}>Select an Agent Architecture to Run</h2>
           </div>
           <motion.button
             whileHover={{ scale: 1.03 }}
@@ -207,7 +207,7 @@ export default function AgenticAIPage() {
             className="btn btn-primary"
             onClick={handleRunSimulation}
             disabled={isSimulating}
-            style={{ padding: '10px 20px' }}
+            style={{ padding: '10px 20px', width: 'auto' }}
           >
             {isSimulating ? 'Simulating Pipeline Steps...' : 'Run Selected Agent Pipeline →'}
           </motion.button>
@@ -225,7 +225,7 @@ export default function AgenticAIPage() {
                 setCurrentStepIdx(s.steps.length - 1);
                 setIsSimulating(false);
               }}
-              style={{ flex: 1, justifyContent: 'center', padding: '10px 14px', fontWeight: 700 }}
+              style={{ flex: '1 1 auto', minWidth: '130px', justifyContent: 'center', padding: '10px 14px', fontWeight: 700 }}
             >
               {s.name}
             </button>
@@ -240,14 +240,7 @@ export default function AgenticAIPage() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.3 }}
-            style={{
-              border: '2px solid var(--color-divider)',
-              background: 'var(--color-bg)',
-              padding: '24px',
-              display: 'grid',
-              gridTemplateColumns: 'minmax(0, 1.4fr) minmax(0, 1fr)',
-              gap: '24px'
-            }}
+            className="interactive-box-grid"
           >
             {/* Steps Timeline */}
             <div>
@@ -283,7 +276,7 @@ export default function AgenticAIPage() {
                         borderLeft: isCurrent ? '4px solid var(--color-accent)' : '1px solid var(--color-divider)'
                       }}
                     >
-                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '4px' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '4px', gap: '8px' }}>
                         <span style={{ fontSize: '11px', fontWeight: 800, letterSpacing: '.1em', textTransform: 'uppercase' }}>
                           {step.label}
                         </span>
@@ -311,24 +304,24 @@ export default function AgenticAIPage() {
             </div>
 
             {/* Realtime Metrics & State Panel */}
-            <div style={{ borderLeft: '1px solid var(--color-divider)', paddingLeft: '24px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+            <div className="interactive-panel-right">
               <div>
                 <div style={{ fontSize: '11px', letterSpacing: '.14em', textTransform: 'uppercase', fontWeight: 800, opacity: 0.5, marginBottom: '16px' }}>
                   State Telemetry &amp; Metrics
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', marginBottom: '20px' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', marginBottom: '20px' }}>
                   <div style={{ padding: '12px', border: '1px solid var(--color-divider)', background: 'var(--color-surface)' }}>
                     <div style={{ fontSize: '10px', letterSpacing: '.12em', textTransform: 'uppercase', opacity: 0.5, fontWeight: 800 }}>Latency</div>
-                    <div style={{ fontSize: '20px', fontWeight: 800, margin: '4px 0 0' }}>{scenario.latency}</div>
+                    <div style={{ fontSize: '18px', fontWeight: 800, margin: '4px 0 0' }}>{scenario.latency}</div>
                   </div>
                   <div style={{ padding: '12px', border: '1px solid var(--color-divider)', background: 'var(--color-surface)' }}>
                     <div style={{ fontSize: '10px', letterSpacing: '.12em', textTransform: 'uppercase', opacity: 0.5, fontWeight: 800 }}>Tokens Processed</div>
-                    <div style={{ fontSize: '20px', fontWeight: 800, margin: '4px 0 0' }}>{scenario.tokens}</div>
+                    <div style={{ fontSize: '18px', fontWeight: 800, margin: '4px 0 0' }}>{scenario.tokens}</div>
                   </div>
                   <div style={{ padding: '12px', border: '1px solid var(--color-divider)', background: 'var(--color-surface)', gridColumn: 'span 2' }}>
                     <div style={{ fontSize: '10px', letterSpacing: '.12em', textTransform: 'uppercase', opacity: 0.5, fontWeight: 800 }}>LLM-as-a-Judge Quality Score</div>
-                    <div style={{ fontSize: '20px', fontWeight: 800, color: 'var(--color-accent)', margin: '4px 0 0' }}>{scenario.evalScore}</div>
+                    <div style={{ fontSize: '18px', fontWeight: 800, color: 'var(--color-accent)', margin: '4px 0 0' }}>{scenario.evalScore}</div>
                   </div>
                 </div>
 
@@ -340,9 +333,9 @@ export default function AgenticAIPage() {
                 </p>
               </div>
 
-              <div style={{ marginTop: '24px', paddingTop: '16px', borderTop: '1px solid var(--color-divider)' }}>
+              <div style={{ marginTop: '20px', paddingTop: '16px', borderTop: '1px solid var(--color-divider)' }}>
                 <div style={{ fontSize: '10px', letterSpacing: '.12em', textTransform: 'uppercase', opacity: 0.5, fontWeight: 800 }}>
-                  Status: {isSimulating ? '⚡ Executing Node Step ' + (currentStepIdx + 1) + ' of ' + scenario.steps.length : '✓ Pipeline State Idle / Completed'}
+                  Status: {isSimulating ? '⚡ Executing Node ' + (currentStepIdx + 1) + ' of ' + scenario.steps.length : '✓ Pipeline State Idle / Completed'}
                 </div>
               </div>
             </div>
@@ -353,12 +346,12 @@ export default function AgenticAIPage() {
       <div style={{ height: '2px', background: 'var(--color-divider)' }}></div>
 
       {/* Projects Section */}
-      <div style={{ padding: '34px 44px 46px' }}>
+      <div style={{ padding: 'clamp(24px, 4vw, 34px) var(--page-pad-x) 46px' }}>
         <div style={{ fontSize: '10px', letterSpacing: '.14em', textTransform: 'uppercase', fontWeight: 800, opacity: 0.55, marginBottom: '24px' }}>
           Agentic AI &amp; RAG Projects Directory
         </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '28px' }}>
           {PROJECTS.map((p) => {
             const tagClass = p.badgeType === 'accent' ? 'tag tag-accent' : p.badgeType === 'outline' ? 'tag tag-outline' : 'tag tag-neutral';
 
@@ -367,25 +360,18 @@ export default function AgenticAIPage() {
                 key={p.num}
                 whileHover={{ y: -3 }}
                 transition={{ duration: 0.2 }}
-                style={{
-                  border: '1px solid var(--color-divider)',
-                  padding: '28px',
-                  background: 'var(--color-bg)',
-                  display: 'grid',
-                  gridTemplateColumns: 'minmax(0, 1fr) 280px',
-                  gap: '28px'
-                }}
+                className="project-card-split"
               >
                 <div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap', marginBottom: '8px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', marginBottom: '8px' }}>
                     <span style={{ fontSize: '11px', letterSpacing: '.14em', fontWeight: 800, opacity: 0.4 }}>{p.num}</span>
-                    <h3 style={{ fontSize: '24px', margin: 0 }}>{p.title}</h3>
+                    <h3 style={{ fontSize: 'clamp(20px, 3vw, 24px)', margin: 0 }}>{p.title}</h3>
                     <span className={tagClass}>{p.badge}</span>
                   </div>
                   <div style={{ fontSize: '13px', fontWeight: 700, opacity: 0.65, marginBottom: '14px' }}>
                     {p.subtitle}
                   </div>
-                  <p style={{ fontSize: '14.5px', opacity: 0.85, margin: '0 0 20px', maxWidth: '78ch', textWrap: 'pretty' }}>
+                  <p style={{ fontSize: '14px', opacity: 0.85, margin: '0 0 20px', maxWidth: '78ch', textWrap: 'pretty' }}>
                     {p.desc}
                   </p>
                   <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
@@ -397,12 +383,12 @@ export default function AgenticAIPage() {
                   </div>
                 </div>
 
-                <div style={{ borderLeft: '1px solid var(--color-divider)', paddingLeft: '24px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+                <div className="project-card-sidebar">
                   <div>
                     <div style={{ fontSize: '10px', letterSpacing: '.14em', textTransform: 'uppercase', fontWeight: 800, opacity: 0.5, marginBottom: '12px' }}>
                       Key Metrics
                     </div>
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                       {p.metrics.map((m) => (
                         <div key={m.label} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', borderBottom: '1px solid var(--color-divider)', paddingBottom: '6px' }}>
                           <span style={{ fontSize: '12px', opacity: 0.6 }}>{m.label}</span>
@@ -412,7 +398,7 @@ export default function AgenticAIPage() {
                     </div>
                   </div>
 
-                  <div style={{ marginTop: '20px' }}>
+                  <div style={{ marginTop: '18px' }}>
                     {p.githubUrl && (
                       <a
                         href={p.githubUrl}

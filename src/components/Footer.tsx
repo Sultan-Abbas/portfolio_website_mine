@@ -2,7 +2,7 @@ import React from 'react';
 
 export const Footer: React.FC = () => {
   return (
-    <footer style={{ marginTop: 'auto', background: 'var(--footer-field)', color: 'var(--footer-ink)', padding: '40px 44px 28px' }}>
+    <footer style={{ marginTop: 'auto', background: 'var(--footer-field)', color: 'var(--footer-ink)', padding: 'clamp(32px, 5vw, 44px) var(--page-pad-x) 28px' }}>
       <div style={{ fontSize: '10px', letterSpacing: '.14em', textTransform: 'uppercase', fontWeight: 800 }}>
         Contact
       </div>
@@ -11,13 +11,15 @@ export const Footer: React.FC = () => {
         style={{
           display: 'block',
           fontFamily: 'var(--font-heading)',
-          fontSize: 'clamp(28px, 4.2vw, 50px)',
+          fontSize: 'clamp(24px, 5vw, 48px)',
           fontWeight: 800,
           letterSpacing: '-.03em',
-          lineHeight: 1,
+          lineHeight: 1.05,
           margin: '14px 0 0',
           color: 'var(--footer-ink)',
-          textDecoration: 'none'
+          textDecoration: 'none',
+          wordBreak: 'break-word',
+          overflowWrap: 'anywhere'
         }}
       >
         msultanabbas.se@gmail.com
@@ -27,7 +29,7 @@ export const Footer: React.FC = () => {
           display: 'flex',
           alignItems: 'flex-end',
           justifyContent: 'space-between',
-          gap: '24px',
+          gap: '20px',
           flexWrap: 'wrap',
           marginTop: '30px',
           paddingTop: '18px',

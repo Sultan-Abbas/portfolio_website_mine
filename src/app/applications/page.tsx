@@ -120,33 +120,33 @@ export default function ApplicationsPage() {
 
   return (
     <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
-      {/* Header */}
-      <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: '28px', flexWrap: 'wrap', padding: '34px 44px 24px' }}>
+      {/* Page Header */}
+      <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: '24px', flexWrap: 'wrap', padding: 'clamp(24px, 4.5vw, 34px) var(--page-pad-x) 24px' }}>
         <div>
           <div style={{ fontSize: '10px', letterSpacing: '.14em', textTransform: 'uppercase', fontWeight: 800, color: 'var(--color-accent-700)' }}>
-            Full-Stack Software Engineering · Web &amp; Mobile
+            Software Engineering · Full-Stack &amp; Systems
           </div>
-          <h1 style={{ margin: '14px 0 0', fontSize: 'clamp(36px, 5vw, 52px)', letterSpacing: '-.025em', lineHeight: 0.95 }}>
-            Production web apps,
+          <h1 style={{ margin: '14px 0 0', fontSize: 'clamp(32px, 5vw, 52px)', letterSpacing: '-.025em', lineHeight: 0.95 }}>
+            Production code,
             <br />
-            built to scale.
+            shipped and running.
           </h1>
         </div>
-        <p style={{ maxWidth: '46ch', fontSize: '14px', opacity: 0.8, margin: 0, textWrap: 'pretty' }}>
-          From SaaS marketplaces to real-time ML diagnostic dashboards and mobile clients. Built with React, Next.js, FastAPI, Docker, and scalable database backends.
+        <p style={{ maxWidth: '44ch', fontSize: '14px', opacity: 0.8, margin: 0, textWrap: 'pretty' }}>
+          Real applications architected with modern backend runtimes, reactive front ends, and containerised deployments on Azure and Docker.
         </p>
       </div>
 
       <div style={{ height: '2px', background: 'var(--color-divider)' }}></div>
 
       {/* Interactive System Inspector */}
-      <div style={{ padding: '28px 44px 34px', background: 'var(--color-surface)' }}>
+      <div style={{ padding: 'clamp(20px, 4vw, 28px) var(--page-pad-x) 34px', background: 'var(--color-surface)' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '16px', flexWrap: 'wrap', marginBottom: '20px' }}>
           <div>
             <div style={{ fontSize: '10px', letterSpacing: '.14em', textTransform: 'uppercase', fontWeight: 800, opacity: 0.55 }}>
               Interactive System Inspector
             </div>
-            <h2 style={{ fontSize: '22px', margin: '4px 0 0' }}>Explore Application Architectures</h2>
+            <h2 style={{ fontSize: 'clamp(18px, 3vw, 22px)', margin: '4px 0 0' }}>Explore Application Architectures</h2>
           </div>
           <span className={`tag ${activeApp.statusType === 'accent' ? 'tag-accent' : activeApp.statusType === 'outline' ? 'tag-outline' : 'tag-neutral'}`}>
             {activeApp.status}
@@ -161,7 +161,7 @@ export default function ApplicationsPage() {
               type="button"
               className={`seg-opt ${selectedAppIdx === idx ? 'active' : ''}`}
               onClick={() => setSelectedAppIdx(idx)}
-              style={{ flex: 1, justifyContent: 'center', padding: '10px 14px', fontWeight: 700 }}
+              style={{ flex: '1 1 auto', minWidth: '130px', justifyContent: 'center', padding: '10px 14px', fontWeight: 700 }}
             >
               {app.name}
             </button>
@@ -176,25 +176,18 @@ export default function ApplicationsPage() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.3 }}
-            style={{
-              border: '2px solid var(--color-divider)',
-              background: 'var(--color-bg)',
-              padding: '28px',
-              display: 'grid',
-              gridTemplateColumns: 'minmax(0, 1.3fr) minmax(0, 1fr)',
-              gap: '28px'
-            }}
+            className="interactive-box-grid"
           >
             {/* Main Info */}
             <div>
               <div style={{ fontSize: '11px', letterSpacing: '.14em', textTransform: 'uppercase', fontWeight: 800, opacity: 0.5, marginBottom: '6px' }}>
                 {activeApp.category}
               </div>
-              <h3 style={{ fontSize: '28px', margin: '0 0 10px' }}>{activeApp.name}</h3>
-              <p style={{ fontSize: '15px', fontWeight: 700, color: 'var(--color-accent-700)', margin: '0 0 14px' }}>
+              <h3 style={{ fontSize: 'clamp(22px, 3.5vw, 28px)', margin: '0 0 10px' }}>{activeApp.name}</h3>
+              <p style={{ fontSize: '14.5px', fontWeight: 700, color: 'var(--color-accent-700)', margin: '0 0 14px' }}>
                 {activeApp.tagline}
               </p>
-              <p style={{ fontSize: '14.5px', opacity: 0.85, lineHeight: 1.5, margin: '0 0 20px', textWrap: 'pretty' }}>
+              <p style={{ fontSize: '14px', opacity: 0.85, lineHeight: 1.5, margin: '0 0 20px', textWrap: 'pretty' }}>
                 {activeApp.description}
               </p>
 
@@ -222,7 +215,7 @@ export default function ApplicationsPage() {
             </div>
 
             {/* System Architecture Flow Diagram */}
-            <div style={{ borderLeft: '1px solid var(--color-divider)', paddingLeft: '28px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+            <div className="interactive-panel-right">
               <div>
                 <div style={{ fontSize: '11px', letterSpacing: '.14em', textTransform: 'uppercase', fontWeight: 800, opacity: 0.5, marginBottom: '18px' }}>
                   System Component Topology
@@ -275,12 +268,12 @@ export default function ApplicationsPage() {
       <div style={{ height: '2px', background: 'var(--color-divider)' }}></div>
 
       {/* Grid of All Software Applications */}
-      <div style={{ padding: '34px 44px 46px' }}>
+      <div style={{ padding: 'clamp(24px, 4vw, 34px) var(--page-pad-x) 46px' }}>
         <div style={{ fontSize: '10px', letterSpacing: '.14em', textTransform: 'uppercase', fontWeight: 800, opacity: 0.55, marginBottom: '24px' }}>
           All Applications &amp; Repositories
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '24px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(clamp(260px, 30vw, 320px), 1fr))', gap: '20px' }}>
           {APPS.map((app) => (
             <motion.div
               key={app.id}
@@ -288,7 +281,7 @@ export default function ApplicationsPage() {
               transition={{ duration: 0.2 }}
               style={{
                 border: '1px solid var(--color-divider)',
-                padding: '24px',
+                padding: 'clamp(18px, 3vw, 24px)',
                 background: 'var(--color-bg)',
                 display: 'flex',
                 flexDirection: 'column',
@@ -296,7 +289,7 @@ export default function ApplicationsPage() {
               }}
             >
               <div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px', gap: '8px', flexWrap: 'wrap' }}>
                   <span style={{ fontSize: '10px', letterSpacing: '.14em', textTransform: 'uppercase', fontWeight: 800, opacity: 0.5 }}>
                     {app.category}
                   </span>
@@ -304,7 +297,7 @@ export default function ApplicationsPage() {
                     {app.status}
                   </span>
                 </div>
-                <h3 style={{ fontSize: '22px', margin: '4px 0 8px' }}>{app.name}</h3>
+                <h3 style={{ fontSize: '20px', margin: '4px 0 8px' }}>{app.name}</h3>
                 <p style={{ fontSize: '13.5px', opacity: 0.8, lineHeight: 1.45, margin: '0 0 16px', textWrap: 'pretty' }}>
                   {app.description}
                 </p>
