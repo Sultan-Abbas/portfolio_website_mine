@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff563c" />
+      <stop offset="100%" stop-color="#dd2b0f" />
+    </linearGradient>
+  </defs>
+  <!-- Background with crisp rounded container -->
+  <rect width="512" height="512" rx="100" fill="url(#bgGrad)" />
+  
+  <!-- Modernist Letter S -->
+  <path
+    d="M360 148 H204 C164 148 132 180 132 220 C132 260 164 292 204 292 H308 C348 292 380 324 380 364 C380 404 348 436 308 436 H148"
+    fill="none"
+    stroke="#ffffff"
+    stroke-width="52"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <circle cx="360" cy="148" r="26" fill="#ffffff" />
+  <circle cx="148" cy="436" r="26" fill="#ffffff" />
+</svg>

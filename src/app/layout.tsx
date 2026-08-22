@@ -7,7 +7,16 @@ import { Footer } from '@/components/Footer';
 export const metadata: Metadata = {
   title: 'Muhammad Sultan Abbas | AI & Software Engineer · 3D Generalist',
   description: 'Portfolio of Muhammad Sultan Abbas - AI & Software Engineer, RAG & Agentic AI Specialist, and 3D Generalist.',
-  keywords: ['Muhammad Sultan Abbas', 'AI Engineer', 'Software Engineer', '3D Generalist', 'LangChain', 'LangGraph', 'Next.js', 'React', 'Blender']
+  keywords: ['Muhammad Sultan Abbas', 'AI Engineer', 'Software Engineer', '3D Generalist', 'LangChain', 'LangGraph', 'Next.js', 'React', 'Blender'],
+  icons: {
+    icon: [
+      { url: '/icon.svg', type: 'image/svg+xml' }
+    ],
+    shortcut: ['/icon.svg'],
+    apple: [
+      { url: '/icon.svg', type: 'image/svg+xml' }
+    ]
+  }
 };
 
 export default function RootLayout({

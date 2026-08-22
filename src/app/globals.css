@@ -418,26 +418,38 @@ figcaption {
 .nav {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: var(--space-4);
   padding: 12px var(--page-pad-x);
   background: var(--color-bg);
 }
 
+.nav-top-row {
+  display: flex;
+  align-items: center;
+}
+
 .nav-brand {
+  display: inline-flex;
+  align-items: center;
   font-family: var(--font-heading);
   font-weight: var(--font-heading-weight);
   font-size: 18px;
-  margin-right: auto;
   color: var(--color-text);
   text-decoration: none;
   letter-spacing: -0.01em;
   white-space: nowrap;
 }
 
+.nav-links-container {
+  display: flex;
+  align-items: center;
+}
+
 .nav-links-scroll {
   display: flex;
   align-items: center;
-  gap: clamp(12px, 2.5vw, 20px);
+  gap: clamp(16px, 2.4vw, 28px);
 }
 
 .nav a {
@@ -525,6 +537,9 @@ figcaption {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    width: 100%;
+  }
+  .nav-links-container {
     width: 100%;
   }
   .nav-links-scroll {
