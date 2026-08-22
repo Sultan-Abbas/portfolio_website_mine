@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<link rel="stylesheet" href="_ds/modernist-47cd96de-8c08-4583-99c3-ba03e0731dab/styles.css">
+<script src="_ds/modernist-47cd96de-8c08-4583-99c3-ba03e0731dab/_ds_bundle.js"></script>
+<style>
+body{margin:0;--footer-ink:#f3f2f2;--footer-field:var(--color-accent-700)}
+body[data-theme="dark"]{--color-bg:#1a1918;--color-surface:#262423;--color-text:#f3f2f2;--color-divider:rgba(243,242,242,.32);--color-accent:#ff563c;--footer-ink:#1a1918;--footer-field:#ff563c;--shadow-sm:0 1px 2px rgba(0,0,0,.5);--shadow-md:0 3px 10px rgba(0,0,0,.55)}
+a{color:var(--color-accent)}a:hover{color:var(--color-accent-600)}
+</style>
+</helmet>
+<div style="min-height:100vh;background:var(--color-bg);color:var(--color-text);display:flex;flex-direction:column">
+
+<div class="nav" style="position:sticky;top:0;background:var(--color-bg);z-index:20">
+  <a href="Home.dc.html" class="nav-brand" style="color:var(--color-text);text-decoration:none">SULTAN ABBAS</a>
+  <a href="Home.dc.html">Home</a>
+  <a href="3D.dc.html">3D</a>
+  <a href="ML.dc.html">ML</a>
+  <a href="AgenticAI.dc.html">AgenticAI</a>
+  <a href="Applications.dc.html" aria-current="page">Applications</a>
+  <span style="width:1px;height:18px;background:var(--color-divider)"></span>
+  <button class="btn btn-secondary" onClick="{{ toggleTheme }}" style="font-size:11px;letter-spacing:.12em;padding:5px 10px">{{ themeLabel }}</button>
+</div>
+
+<div style="display:flex;align-items:flex-end;justify-content:space-between;gap:28px;flex-wrap:wrap;padding:34px 44px 24px">
+  <div>
+    <div style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--color-accent-700)">Applications · shipped</div>
+    <h1 style="margin:14px 0 0;font-size:clamp(36px,5vw,52px);letter-spacing:-.025em;line-height:.95">Things people<br>actually use.</h1>
+  </div>
+  <p style="max-width:44ch;font-size:14px;opacity:.78;margin:0">Web, mobile and desktop. Each one is a full build — front end, API, container, deploy — not a demo screenshot.</p>
+</div>
+
+<div style="height:2px;background:var(--color-divider)"></div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:2px;background:var(--color-divider);padding:2px">
+  <a href="https://www.rapidly-ai.com" style="background:var(--color-accent);color:var(--footer-ink);padding:26px;min-height:280px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start"><span style="font-size:56px;font-weight:800;line-height:.82;font-family:var(--font-heading)">01</span><span style="font-size:10px;letter-spacing:.14em;font-weight:800;border:1.5px solid var(--footer-ink);padding:4px 8px">LIVE</span></div>
+    <div>
+      <div style="font-size:26px;font-weight:800;letter-spacing:-.02em;font-family:var(--font-heading)">RapidlyAI</div>
+      <p style="font-size:13.5px;margin:8px 0 0;line-height:1.5;max-width:44ch">A full-stack marketplace for AI agents. Strongly typed React front end with form validation and Context API state, an admin panel for marketplace data, and a FastAPI backend containerised on Microsoft Azure — joined by REST with structured validation and secure auth.</p>
+      <div style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;margin-top:14px">rapidly-ai.com →</div>
+    </div>
+  </a>
+  <a href="https://github.com/Sultan-Abbas/Bookora" style="background:var(--color-surface);color:inherit;padding:26px;min-height:280px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start"><span style="font-size:56px;font-weight:800;line-height:.82;opacity:.28;font-family:var(--font-heading)">02</span><span style="font-size:10px;letter-spacing:.14em;font-weight:800;border:1.5px solid var(--color-divider);padding:4px 8px;opacity:.6">MOBILE</span></div>
+    <div>
+      <div style="font-size:26px;font-weight:800;letter-spacing:-.02em;font-family:var(--font-heading)">Bookora</div>
+      <p style="font-size:13.5px;margin:8px 0 0;line-height:1.5;opacity:.82;max-width:44ch">A cross-platform React Native book app with my LangChain and LangGraph backend wired in over REST — graph-based agent workflows, conditional routing, looping decision logic, and user-preference persistence in SQL.</p>
+      <div style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;margin-top:14px;opacity:.55">github.com/Sultan-Abbas →</div>
+    </div>
+  </a>
+  <a href="ML.dc.html" style="background:var(--color-surface);color:inherit;padding:26px;min-height:280px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start"><span style="font-size:56px;font-weight:800;line-height:.82;opacity:.28;font-family:var(--font-heading)">03</span><span style="font-size:10px;letter-spacing:.14em;font-weight:800;border:1.5px solid var(--color-divider);padding:4px 8px;opacity:.6">WEB APP</span></div>
+    <div>
+      <div style="font-size:26px;font-weight:800;letter-spacing:-.02em;font-family:var(--font-heading)">Heart Disease Detection</div>
+      <p style="font-size:13.5px;margin:8px 0 0;line-height:1.5;opacity:.82;max-width:44ch">The 98.54%-accuracy Random Forest classifier put behind a FastAPI inference endpoint with a React front end, containerised with Docker on the FARM stack.</p>
+      <div style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;margin-top:14px;opacity:.55">FastAPI · React · Docker →</div>
+    </div>
+  </a>
+  <a href="https://github.com/Sultan-Abbas/ApacheAirflow-ETL" style="background:var(--color-surface);color:inherit;padding:26px;min-height:280px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start"><span style="font-size:56px;font-weight:800;line-height:.82;opacity:.28;font-family:var(--font-heading)">04</span><span style="font-size:10px;letter-spacing:.14em;font-weight:800;border:1.5px solid var(--color-divider);padding:4px 8px;opacity:.6">WEB APP</span></div>
+    <div>
+      <div style="font-size:26px;font-weight:800;letter-spacing:-.02em;font-family:var(--font-heading)">Weather Forecast App</div>
+      <p style="font-size:13.5px;margin:8px 0 0;line-height:1.5;opacity:.82;max-width:44ch">The Airflow ETL pipeline's temperature model served live — FastAPI inference, React front end, Docker, with MongoDB and SQL behind the collection layer.</p>
+      <div style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;margin-top:14px;opacity:.55">Airflow · FastAPI · React →</div>
+    </div>
+  </a>
+  <a href="https://github.com/Sultan-Abbas" style="background:var(--color-surface);color:inherit;padding:26px;min-height:280px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start"><span style="font-size:56px;font-weight:800;line-height:.82;opacity:.28;font-family:var(--font-heading)">05</span><span style="font-size:10px;letter-spacing:.14em;font-weight:800;border:1.5px solid var(--color-divider);padding:4px 8px;opacity:.6">DESKTOP</span></div>
+    <div>
+      <div style="font-size:26px;font-weight:800;letter-spacing:-.02em;font-family:var(--font-heading)">Laboratory Management System</div>
+      <p style="font-size:13.5px;margin:8px 0 0;line-height:1.5;opacity:.82;max-width:44ch">A JavaFX desktop system covering patient management, the test catalogue, referral tracking and report generation, built on core OOP principles.</p>
+      <div style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;margin-top:14px;opacity:.55">Java · JavaFX · OOP →</div>
+    </div>
+  </a>
+  <a href="AgenticAI.dc.html" style="background:var(--color-bg);color:inherit;padding:26px;min-height:280px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;border:2px solid var(--color-accent)">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start"><span style="font-size:56px;font-weight:800;line-height:.82;opacity:.28;font-family:var(--font-heading)">06</span><span class="tag tag-outline">TRY IT</span></div>
+    <div>
+      <div style="font-size:26px;font-weight:800;letter-spacing:-.02em;font-family:var(--font-heading)">The agents themselves</div>
+      <p style="font-size:13.5px;margin:8px 0 0;line-height:1.5;opacity:.82;max-width:44ch">Three chatbots you can open and test — the Bookora RAG assistant, the research agent with its LLM judge, and the email automation workflow.</p>
+      <div style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;margin-top:14px;color:var(--color-accent)">Open AgenticAI →</div>
+    </div>
+  </a>
+</div>
+
+<div style="margin-top:auto;background:var(--footer-field);color:var(--footer-ink);padding:40px 44px 28px">
+  <div style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:800">Contact</div>
+  <a href="mailto:msultanabbas.se@gmail.com" style="display:block;font-family:var(--font-heading);font-size:clamp(28px,4.2vw,50px);font-weight:800;letter-spacing:-.03em;line-height:1;margin:14px 0 0;color:var(--footer-ink);text-decoration:none">msultanabbas.se@gmail.com</a>
+  <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:30px;padding-top:18px;border-top:2px solid color-mix(in srgb,var(--footer-ink) 55%,transparent)">
+    <div style="font-size:13px;line-height:1.5">+92 308 7700052<br>Islamabad, Pakistan</div>
+    <div style="display:flex;gap:10px">
+      <a href="https://github.com/Sultan-Abbas" class="btn btn-icon" style="border:1.5px solid var(--footer-ink);color:var(--footer-ink)" aria-label="GitHub"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-1-2.6c3-.3 6-1.5 6-6.6a5.2 5.2 0 0 0-1.4-3.6 4.9 4.9 0 0 0-.1-3.7s-1.4-.4-4.5 1.7a12.3 12.3 0 0 0-6.6 0C5.3 1.2 3.9 1.6 3.9 1.6a4.9 4.9 0 0 0-.1 3.7A5.2 5.2 0 0 0 2.4 9c0 5 3 6.2 6 6.6a3.4 3.4 0 0 0-1 2.6V22"/></svg></a>
+      <a href="https://linkedin.com" class="btn btn-icon" style="border:1.5px solid var(--footer-ink);color:var(--footer-ink)" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+      <a href="https://www.instagram.com/sultan.3dart/" class="btn btn-icon" style="border:1.5px solid var(--footer-ink);color:var(--footer-ink)" aria-label="Instagram"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+    </div>
+    <span style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:800">© 2026 Muhammad Sultan Abbas</span>
+  </div>
+</div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{}">
+class Component extends DCLogic {
+  state = { theme: "light" };
+  componentDidMount() {
+    let t = "light";
+    try { t = localStorage.getItem("msa-theme") || "light"; } catch (e) {}
+    this.apply(t);
+  }
+  apply(t) {
+    document.body.dataset.theme = t;
+    try { localStorage.setItem("msa-theme", t); } catch (e) {}
+    this.setState({ theme: t });
+  }
+  renderVals() {
+    const dark = this.state.theme === "dark";
+    return { themeLabel: dark ? "LIGHT" : "DARK", toggleTheme: () => this.apply(dark ? "light" : "dark") };
+  }
+}
+
+</script>
+</body>
+</html>

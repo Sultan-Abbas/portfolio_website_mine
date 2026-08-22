@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<link rel="stylesheet" href="_ds/modernist-47cd96de-8c08-4583-99c3-ba03e0731dab/styles.css">
+<script src="_ds/modernist-47cd96de-8c08-4583-99c3-ba03e0731dab/_ds_bundle.js"></script>
+<style>
+body{margin:0;--footer-ink:#f3f2f2;--footer-field:var(--color-accent-700)}
+body[data-theme="dark"]{--color-bg:#1a1918;--color-surface:#262423;--color-text:#f3f2f2;--color-divider:rgba(243,242,242,.32);--color-accent:#ff563c;--footer-ink:#1a1918;--footer-field:#ff563c;--shadow-sm:0 1px 2px rgba(0,0,0,.5);--shadow-md:0 3px 10px rgba(0,0,0,.55)}
+a{color:var(--color-accent)}a:hover{color:var(--color-accent-600)}
+@keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
+</style>
+</helmet>
+<div style="min-height:100vh;background:var(--color-bg);color:var(--color-text);display:flex;flex-direction:column">
+
+<div class="nav" style="position:sticky;top:0;background:var(--color-bg);z-index:20">
+  <a href="Home.dc.html" class="nav-brand" style="color:var(--color-text);text-decoration:none">SULTAN ABBAS</a>
+  <a href="Home.dc.html">Home</a>
+  <a href="3D.dc.html">3D</a>
+  <a href="ML.dc.html">ML</a>
+  <a href="AgenticAI.dc.html" aria-current="page">AgenticAI</a>
+  <a href="Applications.dc.html">Applications</a>
+  <span style="width:1px;height:18px;background:var(--color-divider)"></span>
+  <button class="btn btn-secondary" onClick="{{ toggleTheme }}" style="font-size:11px;letter-spacing:.12em;padding:5px 10px">{{ themeLabel }}</button>
+</div>
+
+<div style="display:flex;align-items:flex-end;justify-content:space-between;gap:28px;flex-wrap:wrap;padding:34px 44px 24px">
+  <div>
+    <div style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--color-accent-700)">Agentic AI · IBM certified · 3 agents</div>
+    <h1 style="margin:14px 0 0;font-size:clamp(36px,5vw,52px);letter-spacing:-.025em;line-height:.95">Agents you can<br>talk to.</h1>
+  </div>
+  <p style="max-width:46ch;font-size:14px;opacity:.78;margin:0">Built on LangChain and LangGraph — tool-calling loops, conditional routing, memory and an LLM judge on the output. Pick one and run a scripted transcript; the trace panel shows which graph node answered.</p>
+</div>
+
+<div style="height:2px;background:var(--color-divider)"></div>
+
+<div style="display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr)">
+  <div style="border-right:2px solid var(--color-divider);display:flex;flex-direction:column">
+    <sc-for list="{{ agents }}" as="a" hint-placeholder-count="3">
+      <button onClick="{{ a.pick }}" style="{{ a.style }}">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><span style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--color-accent)">{{ a.kicker }}</span><span style="font-size:10px;letter-spacing:.14em;font-weight:800;opacity:.4">{{ a.num }}</span></div>
+        <div style="font-family:var(--font-heading);font-weight:800;font-size:21px;margin-top:6px">{{ a.name }}</div>
+        <p style="font-size:13px;opacity:.8;margin:8px 0 10px;line-height:1.5">{{ a.blurb }}</p>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">
+          <sc-for list="{{ a.tags }}" as="t" hint-placeholder-count="3">
+            <span class="tag tag-neutral">{{ t.label }}</span>
+          </sc-for>
+        </div>
+      </button>
+    </sc-for>
+    <div style="padding:18px;border-top:2px solid var(--color-divider);margin-top:auto">
+      <div style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;opacity:.5;margin-bottom:8px">Stack</div>
+      <p style="font-size:12.5px;opacity:.75;margin:0">LangChain · LangGraph · CrewAI · RAG &amp; Agentic RAG · vector databases · Tavily Search API · LLM evaluation · MCP</p>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;min-height:560px">
+    <div style="display:flex;align-items:center;gap:12px;padding:14px 24px;border-bottom:1px solid var(--color-divider)">
+      <span style="width:8px;height:8px;background:var(--color-accent)"></span>
+      <span style="font-family:var(--font-heading);font-weight:800;font-size:15px">{{ activeName }}</span>
+      <span style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;opacity:.45">{{ activeNode }}</span>
+      <button class="btn btn-ghost" onClick="{{ reset }}" style="margin-left:auto">Reset transcript</button>
+    </div>
+
+    <div style="flex:1;padding:24px;display:flex;flex-direction:column;gap:16px;background:var(--color-surface)">
+      <sc-for list="{{ transcript }}" as="m" hint-placeholder-count="2">
+        <div style="{{ m.wrapStyle }}">
+          <div style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;opacity:.45;margin-bottom:6px">{{ m.who }}</div>
+          <div style="{{ m.bubbleStyle }}">{{ m.text }}</div>
+          <div style="{{ m.traceStyle }}">{{ m.trace }}</div>
+        </div>
+      </sc-for>
+      <sc-if value="{{ busy }}" hint-placeholder-val="{{ false }}">
+        <div style="max-width:76%">
+          <div style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;opacity:.45;margin-bottom:6px">Agent</div>
+          <div style="background:var(--color-bg);border:1px solid var(--color-divider);padding:14px 16px;display:flex;gap:5px;align-items:center">
+            <span style="width:6px;height:6px;background:var(--color-accent);animation:blink 1s infinite"></span>
+            <span style="width:6px;height:6px;background:var(--color-accent);animation:blink 1s infinite .2s"></span>
+            <span style="width:6px;height:6px;background:var(--color-accent);animation:blink 1s infinite .4s"></span>
+            <span style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;opacity:.5;margin-left:8px">{{ busyLabel }}</span>
+          </div>
+        </div>
+      </sc-if>
+    </div>
+
+    <div style="border-top:2px solid var(--color-divider);padding:16px 24px">
+      <div style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;opacity:.5;margin-bottom:10px">Ask it something</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        <sc-for list="{{ prompts }}" as="p" hint-placeholder-count="3">
+          <button class="btn btn-secondary" onClick="{{ p.send }}" style="font-size:13px;text-align:left">{{ p.q }}</button>
+        </sc-for>
+      </div>
+      <p style="font-size:11.5px;opacity:.55;margin:14px 0 0">Scripted demo transcripts. The live endpoints get wired in next — these are the real agents' behaviours, not their inference.</p>
+    </div>
+  </div>
+</div>
+
+<div style="margin-top:auto;background:var(--footer-field);color:var(--footer-ink);padding:40px 44px 28px">
+  <div style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:800">Contact</div>
+  <a href="mailto:msultanabbas.se@gmail.com" style="display:block;font-family:var(--font-heading);font-size:clamp(28px,4.2vw,50px);font-weight:800;letter-spacing:-.03em;line-height:1;margin:14px 0 0;color:var(--footer-ink);text-decoration:none">msultanabbas.se@gmail.com</a>
+  <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:30px;padding-top:18px;border-top:2px solid color-mix(in srgb,var(--footer-ink) 55%,transparent)">
+    <div style="font-size:13px;line-height:1.5">+92 308 7700052<br>Islamabad, Pakistan</div>
+    <div style="display:flex;gap:10px">
+      <a href="https://github.com/Sultan-Abbas" class="btn btn-icon" style="border:1.5px solid var(--footer-ink);color:var(--footer-ink)" aria-label="GitHub"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-1-2.6c3-.3 6-1.5 6-6.6a5.2 5.2 0 0 0-1.4-3.6 4.9 4.9 0 0 0-.1-3.7s-1.4-.4-4.5 1.7a12.3 12.3 0 0 0-6.6 0C5.3 1.2 3.9 1.6 3.9 1.6a4.9 4.9 0 0 0-.1 3.7A5.2 5.2 0 0 0 2.4 9c0 5 3 6.2 6 6.6a3.4 3.4 0 0 0-1 2.6V22"/></svg></a>
+      <a href="https://linkedin.com" class="btn btn-icon" style="border:1.5px solid var(--footer-ink);color:var(--footer-ink)" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+      <a href="https://www.instagram.com/sultan.3dart/" class="btn btn-icon" style="border:1.5px solid var(--footer-ink);color:var(--footer-ink)" aria-label="Instagram"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+    </div>
+    <span style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:800">© 2026 Muhammad Sultan Abbas</span>
+  </div>
+</div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{}">
+const AGENTS = [
+  {
+    kicker: "Multimodal RAG",
+    name: "Bookora",
+    node: "graph · retrieve → grade → answer",
+    blurb: "Reads books and their illustrations, answers with grounded citations, and searches the live web when the shelf runs out.",
+    tags: ["LangGraph", "Vector DB", "Tavily", "React Native"],
+    greeting: "I'm the assistant behind Bookora. Point me at a book in the library and I'll answer from its text and its figures.",
+    script: [
+      { q: "What does chapter 3 say about attention?", trace: "retriever → 6 chunks · relevance 0.81 → answer", a: "Chapter 3 frames attention as a weighted lookup: every token scores every other token, and the weights decide what gets read. It leans on Figure 3.2 for the intuition — I've pulled that illustration in alongside the passage." },
+      { q: "Show me the diagram it references.", trace: "multimodal loader → figure 3.2 extracted", a: "Figure 3.2 is the query-key-value grid. I extract images and captions at ingest, so the figure is retrievable on its own rather than lost in the page text." },
+      { q: "Has anything newer been published on this?", trace: "grader: outside knowledge base → route to Tavily", a: "That's outside the book, so I routed to web search instead of guessing. Three papers from the last month look relevant — I've summarised each and kept the citations separate from the book's own answer." },
+      { q: "Where did that first answer come from?", trace: "citation store → 3 spans", a: "Three spans: pages 71, 74 and the caption on 76. Nothing in that answer came from outside those spans — if retrieval had scored below threshold I'd have told you I didn't know." }
+    ]
+  },
+  {
+    kicker: "Autonomous research",
+    name: "Research Agent",
+    node: "graph · plan → search → synthesise → judge",
+    blurb: "A multi-step tool-calling loop with an LLM judge that scores every answer on relevance, completeness and accuracy.",
+    tags: ["LangGraph", "Tavily API", "Eval layer"],
+    greeting: "Give me a research question. I'll plan the steps, search, synthesise, then score my own answer before handing it over.",
+    script: [
+      { q: "Compare vector databases for a small RAG app.", trace: "planner → 4 subtasks · 7 searches · 2 loops", a: "Four subtasks: hosting model, index types, cost at low volume, and client maturity. Short version — pgvector wins if you already run Postgres, Qdrant if you want filtering that holds up, and a managed index only once you stop wanting to operate it yourself." },
+      { q: "How confident are you in that?", trace: "evaluator → relevance 0.92 · completeness 0.78 · accuracy 0.88", a: "Overall 0.86. Completeness is my weak dimension: I didn't cover hybrid search quality, and the pricing numbers came from two sources rather than three. That's the report the eval layer produced, not a guess." },
+      { q: "Fill the gap you just named.", trace: "re-plan → 3 searches → merge → re-judge", a: "Looped back on hybrid search only. BM25 plus dense retrieval improved recall in every benchmark I found; the merged answer now scores 0.91 completeness. The revision is appended, not overwritten, so you can see what changed." },
+      { q: "Give me the sources.", trace: "state → 11 citations", a: "Eleven, grouped by subtask, each with the search query that surfaced it. Agent state carries the citations through every loop, so nothing gets orphaned when I re-plan." }
+    ]
+  },
+  {
+    kicker: "Email automation",
+    name: "Agentic Workflows",
+    node: "chain · classify → extract → draft → wait for approval",
+    blurb: "Reads incoming mail, classifies intent, extracts what matters and drafts the reply — stopping for approval before anything sends.",
+    tags: ["LangChain", "Agentic RAG", "Tools"],
+    greeting: "I handle inbox triage. I classify, extract, and draft — but I never send without a human saying yes.",
+    script: [
+      { q: "Triage the last five emails.", trace: "classifier → 2 client · 1 invoice · 2 newsletter", a: "Two client threads need replies, one invoice needs the amount and due date pulled into the tracker, and two newsletters are archived. Drafts are ready for the two client threads." },
+      { q: "Draft a reply to the client asking about timelines.", trace: "RAG over past threads → draft v1", a: "Drafted from your previous three threads with them, so the tone and the delivery language match what you've already promised. It commits to a date only if the calendar node confirms it's free — otherwise it offers a range." },
+      { q: "What happens if you're not sure?", trace: "router → low confidence → escalate", a: "Below the confidence threshold I stop and escalate rather than draft. A wrong-tone reply to a client costs more than a delay, so the graph has no path from low confidence to send." },
+      { q: "Can it act on its own?", trace: "policy node → approval required", a: "Only inside the tools I gave it — archive, label, draft, log. Sending, deleting and anything financial sit behind an approval node." }
+    ]
+  }
+];
+
+class Component extends DCLogic {
+  state = { theme: "light", sel: 0, asked: [], busy: false };
+  componentDidMount() {
+    let t = "light";
+    try { t = localStorage.getItem("msa-theme") || "light"; } catch (e) {}
+    this.apply(t);
+  }
+  componentWillUnmount() { clearTimeout(this.timer); }
+  apply(t) {
+    document.body.dataset.theme = t;
+    try { localStorage.setItem("msa-theme", t); } catch (e) {}
+    this.setState({ theme: t });
+  }
+  ask(i) {
+    if (this.state.busy) return;
+    this.setState({ busy: true });
+    clearTimeout(this.timer);
+    this.timer = setTimeout(() => {
+      this.setState((s) => ({ asked: s.asked.concat([i]), busy: false }));
+    }, 900);
+  }
+  renderVals() {
+    const dark = this.state.theme === "dark";
+    const sel = this.state.sel;
+    const ag = AGENTS[sel];
+    const asked = this.state.asked;
+
+    const transcript = [{
+      who: "Agent",
+      text: ag.greeting,
+      trace: ag.node,
+      wrapStyle: { maxWidth: "76%" },
+      bubbleStyle: { background: "var(--color-bg)", border: "1px solid var(--color-divider)", padding: "14px 16px", fontSize: "14px", lineHeight: 1.55 },
+      traceStyle: { fontSize: "10px", letterSpacing: ".1em", textTransform: "uppercase", fontWeight: 800, opacity: 0.4, marginTop: "6px" }
+    }];
+    asked.forEach((i) => {
+      const t = ag.script[i];
+      transcript.push({
+        who: "You",
+        text: t.q,
+        trace: "",
+        wrapStyle: { maxWidth: "76%", marginLeft: "auto" },
+        bubbleStyle: { background: "var(--color-accent)", color: "var(--footer-ink)", padding: "14px 16px", fontSize: "14px", lineHeight: 1.55 },
+        traceStyle: { display: "none" }
+      });
+      transcript.push({
+        who: "Agent",
+        text: t.a,
+        trace: t.trace,
+        wrapStyle: { maxWidth: "76%" },
+        bubbleStyle: { background: "var(--color-bg)", border: "1px solid var(--color-divider)", padding: "14px 16px", fontSize: "14px", lineHeight: 1.55 },
+        traceStyle: { fontSize: "10px", letterSpacing: ".1em", textTransform: "uppercase", fontWeight: 800, opacity: 0.4, marginTop: "6px" }
+      });
+    });
+
+    const remaining = ag.script
+      .map((t, i) => ({ q: t.q, i: i }))
+      .filter((t) => asked.indexOf(t.i) === -1)
+      .map((t) => ({ q: t.q, send: () => this.ask(t.i) }));
+
+    return {
+      themeLabel: dark ? "LIGHT" : "DARK",
+      toggleTheme: () => this.apply(dark ? "light" : "dark"),
+      agents: AGENTS.map((a, i) => ({
+        num: String(i + 1).padStart(2, "0"),
+        kicker: a.kicker,
+        name: a.name,
+        blurb: a.blurb,
+        tags: a.tags.map((l) => ({ label: l })),
+        pick: () => { clearTimeout(this.timer); this.setState({ sel: i, asked: [], busy: false }); },
+        style: {
+          textAlign: "left",
+          font: "inherit",
+          color: "var(--color-text)",
+          cursor: "pointer",
+          padding: "20px 22px",
+          border: 0,
+          borderBottom: "1px solid var(--color-divider)",
+          borderLeft: i === sel ? "4px solid var(--color-accent)" : "4px solid transparent",
+          background: i === sel ? "var(--color-surface)" : "transparent"
+        }
+      })),
+      activeName: ag.name,
+      activeNode: ag.node,
+      transcript: transcript,
+      prompts: remaining.length ? remaining : [{ q: "Reset to ask again ↻", send: () => this.setState({ asked: [] }) }],
+      busy: this.state.busy,
+      busyLabel: ag.node.split("·")[1] ? ag.node.split("·")[1].trim() : "working",
+      reset: () => { clearTimeout(this.timer); this.setState({ asked: [], busy: false }); }
+    };
+  }
+}
+
+</script>
+</body>
+</html>

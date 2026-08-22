@@ -147,6 +147,12 @@ activemq-data/
 # SageMath parsed files
 *.sage.py
 
+# Node & Next.js
+node_modules/
+.next/
+out/
+.env*.local
+
 # Environments
 .env
 .envrc

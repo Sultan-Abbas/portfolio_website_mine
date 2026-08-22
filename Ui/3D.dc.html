@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<link rel="stylesheet" href="_ds/modernist-47cd96de-8c08-4583-99c3-ba03e0731dab/styles.css">
+<script src="_ds/modernist-47cd96de-8c08-4583-99c3-ba03e0731dab/_ds_bundle.js"></script>
+<style>
+body{margin:0;--footer-ink:#f3f2f2;--footer-field:var(--color-accent-700)}
+body[data-theme="dark"]{--color-bg:#1a1918;--color-surface:#262423;--color-text:#f3f2f2;--color-divider:rgba(243,242,242,.32);--color-accent:#ff563c;--footer-ink:#1a1918;--footer-field:#ff563c;--shadow-sm:0 1px 2px rgba(0,0,0,.5);--shadow-md:0 3px 10px rgba(0,0,0,.55)}
+a{color:var(--color-accent)}a:hover{color:var(--color-accent-600)}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</helmet>
+<div style="min-height:100vh;background:var(--color-bg);color:var(--color-text);display:flex;flex-direction:column">
+
+<div class="nav" style="position:sticky;top:0;background:var(--color-bg);z-index:20">
+  <a href="Home.dc.html" class="nav-brand" style="color:var(--color-text);text-decoration:none">SULTAN ABBAS</a>
+  <a href="Home.dc.html">Home</a>
+  <a href="3D.dc.html" aria-current="page">3D</a>
+  <a href="ML.dc.html">ML</a>
+  <a href="AgenticAI.dc.html">AgenticAI</a>
+  <a href="Applications.dc.html">Applications</a>
+  <span style="width:1px;height:18px;background:var(--color-divider)"></span>
+  <button class="btn btn-secondary" onClick="{{ toggleTheme }}" style="font-size:11px;letter-spacing:.12em;padding:5px 10px">{{ themeLabel }}</button>
+</div>
+
+<div style="display:flex;align-items:flex-end;justify-content:space-between;gap:28px;flex-wrap:wrap;padding:34px 44px 24px">
+  <div>
+    <div style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--color-accent-700)">3D Generalist · Blender · Fiverr since 2021</div>
+    <h1 style="margin:14px 0 0;font-size:clamp(36px,5vw,52px);letter-spacing:-.025em;line-height:.95">Eight models,<br>one viewport.</h1>
+  </div>
+  <p style="max-width:44ch;font-size:14px;opacity:.78;margin:0">Drag to orbit, scroll to zoom. Every model loads with its own handler — elastic damping, turntable, or an exploded view for the assemblies. Automotive, cosmetic, tech and hard-surface work for clients worldwide.</p>
+</div>
+
+<div style="height:2px;background:var(--color-divider)"></div>
+
+<div style="display:grid;grid-template-columns:minmax(0,1fr) 292px">
+  <div>
+    <div style="height:min(56vh,480px);background:var(--color-surface);position:relative;display:grid;place-items:center;background-image:linear-gradient(color-mix(in srgb,var(--color-text) 7%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--color-text) 7%,transparent) 1px,transparent 1px);background-size:44px 44px">
+      <div style="text-align:center">
+        <div style="width:168px;height:168px;border:2px solid var(--color-divider);margin:0 auto;display:grid;place-items:center;position:relative">
+          <div style="width:96px;height:96px;border:1px solid var(--color-divider);transform:rotate(45deg)"></div>
+          <span style="position:absolute;font-size:10px;letter-spacing:.14em;font-weight:800;opacity:.5">glTF</span>
+        </div>
+        <div style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;opacity:.42;margin-top:16px">three.js canvas mounts here</div>
+      </div>
+      <div style="position:absolute;left:18px;top:18px;display:flex;gap:8px;flex-wrap:wrap"><span class="tag tag-outline">{{ activeHandler }}</span><span class="tag tag-neutral">{{ activeTris }}</span></div>
+      <div style="position:absolute;right:18px;top:18px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;opacity:.45">{{ activeIndex }} / 08</div>
+      <div style="position:absolute;right:18px;bottom:18px;display:flex;gap:8px">
+        <button class="btn btn-icon btn-secondary" style="background:var(--color-bg)" aria-label="Reset view"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button>
+        <button class="btn btn-icon btn-secondary" style="background:var(--color-bg)" aria-label="Lighting"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></button>
+        <button class="btn btn-icon btn-secondary" style="background:var(--color-bg)" aria-label="Fullscreen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5"/></svg></button>
+      </div>
+    </div>
+    <div style="height:2px;background:var(--color-divider)"></div>
+    <div style="display:flex;align-items:center;gap:18px;padding:16px 26px;flex-wrap:wrap">
+      <span style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;opacity:.5">Handler</span>
+      <div class="seg">
+        <button class="seg-opt" onClick="{{ setH0 }}" style="{{ h0Style }}">Elastic</button>
+        <button class="seg-opt" onClick="{{ setH1 }}" style="{{ h1Style }}">Damped orbit</button>
+        <button class="seg-opt" onClick="{{ setH2 }}" style="{{ h2Style }}">Turntable</button>
+        <button class="seg-opt" onClick="{{ setH3 }}" style="{{ h3Style }}">Exploded</button>
+      </div>
+      <button class="btn btn-ghost" onClick="{{ toggleWire }}" style="margin-left:auto">{{ wireLabel }}</button>
+    </div>
+    <div style="height:2px;background:var(--color-divider)"></div>
+    <div style="padding:24px 26px 30px">
+      <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap"><h3 style="margin:0;font-size:24px">{{ activeTitle }}</h3><span class="tag tag-accent">{{ activeCategory }}</span></div>
+      <p style="font-size:14px;opacity:.8;margin:10px 0 0;max-width:74ch;text-wrap:pretty">{{ activeBody }}</p>
+    </div>
+  </div>
+
+  <div style="border-left:2px solid var(--color-divider)">
+    <div style="padding:13px 18px;border-bottom:1px solid var(--color-divider);display:flex;justify-content:space-between"><span style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;opacity:.5">Contact sheet</span><span style="font-size:10px;letter-spacing:.14em;font-weight:800;opacity:.4">08</span></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--color-divider);padding:1px">
+      <sc-for list="{{ models }}" as="m" hint-placeholder-count="8">
+        <button onClick="{{ m.pick }}" style="{{ m.cellStyle }}">
+          <span style="font-size:10px;letter-spacing:.14em;font-weight:800;opacity:.75;display:block;text-align:left">{{ m.num }}</span>
+          <span style="font-weight:800;font-size:12px;display:block;text-align:left;line-height:1.2">{{ m.title }}</span>
+        </button>
+      </sc-for>
+    </div>
+    <div style="padding:16px 18px;border-top:1px solid var(--color-divider)">
+      <a class="btn btn-primary btn-block" href="https://www.instagram.com/sultan.3dart/">Instagram · sultan.3dart →</a>
+      <p style="font-size:12px;opacity:.65;margin:14px 0 0">Product animations, turntables and exploded-view visualisations delivered on deadline, with PBR texturing, UV mapping, studio lighting and cloth simulation.</p>
+    </div>
+  </div>
+</div>
+
+<div style="margin-top:auto;background:var(--footer-field);color:var(--footer-ink);padding:40px 44px 28px">
+  <div style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:800">Contact</div>
+  <a href="mailto:msultanabbas.se@gmail.com" style="display:block;font-family:var(--font-heading);font-size:clamp(28px,4.2vw,50px);font-weight:800;letter-spacing:-.03em;line-height:1;margin:14px 0 0;color:var(--footer-ink);text-decoration:none">msultanabbas.se@gmail.com</a>
+  <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:30px;padding-top:18px;border-top:2px solid color-mix(in srgb,var(--footer-ink) 55%,transparent)">
+    <div style="font-size:13px;line-height:1.5">+92 308 7700052<br>Islamabad, Pakistan</div>
+    <div style="display:flex;gap:10px">
+      <a href="https://github.com/Sultan-Abbas" class="btn btn-icon" style="border:1.5px solid var(--footer-ink);color:var(--footer-ink)" aria-label="GitHub"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-1-2.6c3-.3 6-1.5 6-6.6a5.2 5.2 0 0 0-1.4-3.6 4.9 4.9 0 0 0-.1-3.7s-1.4-.4-4.5 1.7a12.3 12.3 0 0 0-6.6 0C5.3 1.2 3.9 1.6 3.9 1.6a4.9 4.9 0 0 0-.1 3.7A5.2 5.2 0 0 0 2.4 9c0 5 3 6.2 6 6.6a3.4 3.4 0 0 0-1 2.6V22"/></svg></a>
+      <a href="https://linkedin.com" class="btn btn-icon" style="border:1.5px solid var(--footer-ink);color:var(--footer-ink)" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+      <a href="https://www.instagram.com/sultan.3dart/" class="btn btn-icon" style="border:1.5px solid var(--footer-ink);color:var(--footer-ink)" aria-label="Instagram"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+    </div>
+    <span style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:800">© 2026 Muhammad Sultan Abbas</span>
+  </div>
+</div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{}">
+const MODELS = [
+  { title: "Sneaker", category: "Hard surface", tris: "1.2M tris", body: "Subdivision base mesh with PBR leather and rubber, three-point studio lighting and a cloth simulation on the laces. Rendered in Cycles; the turntable was cut in DaVinci Resolve." },
+  { title: "Perfume bottle", category: "Cosmetic", tris: "480K tris", body: "Refractive glass with a dispersion shader, anodised aluminium cap and a studio HDRI. Built for a cosmetics client's launch stills." },
+  { title: "Coupé exterior", category: "Automotive", tris: "3.4M tris", body: "Full exterior body panels with clean edge flow for reflections, automotive clearcoat shading and a driving-plate lighting rig." },
+  { title: "Headphones", category: "Tech · exploded", tris: "760K tris", body: "Assembly modelled part by part so the exploded view separates the driver, cup and headband along their own axes." },
+  { title: "Drone frame", category: "Hard surface", tris: "1.1M tris", body: "Carbon-fibre weave via anisotropic shading, bolted joins modelled rather than baked, and an animated rotor turntable." },
+  { title: "Lipstick set", category: "Cosmetic", tris: "310K tris", body: "Brushed metal casing and satin bullet, arranged as a three-product family with a soft gradient sweep light." },
+  { title: "Watch", category: "Product", tris: "890K tris", body: "Sapphire crystal with layered refraction, machined case chamfers and a stitched leather strap under cloth simulation." },
+  { title: "Speaker", category: "Tech", tris: "640K tris", body: "Perforated grille as real geometry, woven fabric wrap, and a turntable timed to the client's product reveal cut." }
+];
+const HANDLERS = ["Elastic", "Damped orbit", "Turntable", "Exploded"];
+
+class Component extends DCLogic {
+  state = { theme: "light", sel: 0, handler: 0, wire: false };
+  componentDidMount() {
+    let t = "light";
+    try { t = localStorage.getItem("msa-theme") || "light"; } catch (e) {}
+    this.apply(t);
+  }
+  apply(t) {
+    document.body.dataset.theme = t;
+    try { localStorage.setItem("msa-theme", t); } catch (e) {}
+    this.setState({ theme: t });
+  }
+  segStyle(i) {
+    const on = this.state.handler === i;
+    return {
+      background: on ? "var(--color-accent)" : "transparent",
+      color: on ? "var(--color-bg)" : "var(--color-text)",
+      border: 0,
+      borderLeft: i === 0 ? 0 : "1px solid var(--color-divider)",
+      font: "inherit",
+      fontSize: "13px",
+      padding: "7px 12px",
+      cursor: "pointer"
+    };
+  }
+  renderVals() {
+    const dark = this.state.theme === "dark";
+    const sel = this.state.sel;
+    const m = MODELS[sel];
+    return {
+      themeLabel: dark ? "LIGHT" : "DARK",
+      toggleTheme: () => this.apply(dark ? "light" : "dark"),
+      models: MODELS.map((mm, i) => ({
+        num: String(i + 1).padStart(2, "0"),
+        title: mm.title,
+        pick: () => this.setState({ sel: i }),
+        cellStyle: {
+          background: i === sel ? "var(--color-accent)" : "var(--color-surface)",
+          color: i === sel ? "var(--color-bg)" : "var(--color-text)",
+          aspectRatio: "1",
+          border: 0,
+          padding: "12px",
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "space-between",
+          alignItems: "stretch",
+          cursor: "pointer",
+          font: "inherit"
+        }
+      })),
+      activeIndex: String(sel + 1).padStart(2, "0"),
+      activeTitle: m.title,
+      activeCategory: m.category,
+      activeTris: m.tris,
+      activeBody: m.body,
+      activeHandler: HANDLERS[this.state.handler],
+      setH0: () => this.setState({ handler: 0 }),
+      setH1: () => this.setState({ handler: 1 }),
+      setH2: () => this.setState({ handler: 2 }),
+      setH3: () => this.setState({ handler: 3 }),
+      h0Style: this.segStyle(0),
+      h1Style: this.segStyle(1),
+      h2Style: this.segStyle(2),
+      h3Style: this.segStyle(3),
+      wireLabel: this.state.wire ? "Solid shading" : "Wireframe",
+      toggleWire: () => this.setState({ wire: !this.state.wire })
+    };
+  }
+}
+
+</script>
+</body>
+</html>

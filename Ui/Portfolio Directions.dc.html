@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics><meta name="design_doc_mode" content="canvas">
+<link rel="stylesheet" href="_ds/modernist-47cd96de-8c08-4583-99c3-ba03e0731dab/styles.css">
+<style>
+body{margin:0;background:#e3e1de;font-family:Archivo,system-ui,sans-serif}
+.dv-turn{padding:40px 44px 32px;border-bottom:2px solid rgba(0,0,0,.15);scroll-margin-top:16px}
+.dv-thd{display:flex;align-items:baseline;gap:10px;margin:0 0 20px}
+.dv-tid{font:600 10px ui-monospace,Menlo,monospace;padding:3px 7px;background:#201e1d;color:#fff;border-radius:0;text-decoration:none}
+.dv-tname{font:600 13px/1.2 Archivo,system-ui,sans-serif;color:#201e1d}
+.dv-grp{font:800 11px/1 Archivo,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgba(32,30,29,.45);margin:34px 0 14px;padding-bottom:8px;border-bottom:2px solid rgba(0,0,0,.15)}
+.dv-grp:first-of-type{margin-top:0}
+.dv-opts{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}
+.dv-opt{flex:none;display:flex;flex-direction:column;gap:9px;scroll-margin-top:16px}
+.dv-oid{font:600 10.5px ui-monospace,Menlo,monospace;padding:3px 7px;background:rgba(32,30,29,.1);color:#201e1d;border-radius:0;text-decoration:none}
+.dv-olabel{display:flex;align-items:baseline;gap:8px;font:400 11px/1.3 Archivo,system-ui,sans-serif;color:rgba(32,30,29,.6)}
+.dv-card{max-width:100%;background:#f3f2f2;border:2px solid rgba(32,30,29,.25);overflow:hidden}
+.dv-opt:target .dv-oid{background:#ec3013;color:#fff}
+.dv-next{margin:26px 0 0;font:12px/1.6 Archivo,system-ui,sans-serif;color:rgba(32,30,29,.6)}
+.pf a{text-decoration:none}
+.rule{height:2px;background:var(--color-divider)}
+.rulet{height:1px;background:color-mix(in srgb,var(--color-text) 22%,transparent)}
+.kick{font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:800}
+</style></helmet>
+
+<section class="dv-turn" id="t1">
+<div class="dv-thd"><a class="dv-tid" href="#t1">1</a><span class="dv-tname">First directions — Home, 3D, project cards, nav &amp; footer</span></div>
+
+<div class="dv-grp">Home layout</div>
+<div class="dv-opts">
+
+<div class="dv-opt" id="1a">
+<div class="dv-olabel"><a class="dv-oid" href="#1a">1a</a>Ruled ledger — type-led, light theme, everything flush left</div>
+<div class="dv-card pf" style="width:1080px;background:var(--color-bg);color:var(--color-text)">
+  <div class="nav"><span class="nav-brand">SULTAN ABBAS</span><a href="#1a" aria-current="page">Home</a><a href="#1c">3D</a><a href="#1e">ML</a><a href="#1e">AgenticAI</a><a href="#1e">Applications</a><span style="width:1px;height:18px;background:var(--color-divider)"></span><a href="#1a" style="font-weight:800;font-size:12px">DARK</a></div>
+  <div style="display:grid;grid-template-columns:1fr 300px">
+    <div style="padding:56px 40px 34px">
+      <div class="kick" style="color:var(--color-accent)">AI &amp; Software Engineer · 3D Generalist</div>
+      <h1 style="font-size:76px;line-height:.92;letter-spacing:-.03em;margin:18px 0 0;max-width:14ch">Muhammad Sultan Abbas</h1>
+      <p style="margin:22px 0 0;max-width:52ch;font-size:17px;line-height:1.5">I build agentic AI pipelines, RAG systems and the full-stack apps around them — and I model and animate in Blender when the day is done. Currently reading Software Engineering at COMSATS, Wah Campus.</p>
+      <div style="display:flex;gap:12px;margin-top:28px"><a class="btn btn-primary" href="#1c" style="padding:12px 20px;font-size:15px">Explore the 3D work →</a><a class="btn btn-secondary" href="#1e" style="padding:12px 20px;font-size:15px">Read the CV</a></div>
+    </div>
+    <figure style="border-left:1px solid var(--color-divider);display:flex;flex-direction:column">
+      <div class="grayscale" style="flex:1;overflow:hidden"><img src="assets/portrait.png" alt="Muhammad Sultan Abbas" style="width:100%;height:100%;object-fit:cover;object-position:50% 22%"></div>
+      <figcaption style="margin:0;padding:9px 14px;border-top:1px solid var(--color-divider);font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;opacity:.5">Islamabad, Pakistan</figcaption>
+    </figure>
+  </div>
+  <div class="rule"></div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr)">
+    <div style="padding:22px 24px"><div style="font-size:40px;font-weight:800;line-height:1">3+</div><div class="kick" style="opacity:.55;margin-top:6px">Years shipping</div></div>
+    <div style="padding:22px 24px;border-left:1px solid var(--color-divider)"><div style="font-size:40px;font-weight:800;line-height:1">11</div><div class="kick" style="opacity:.55;margin-top:6px">Projects</div></div>
+    <div style="padding:22px 24px;border-left:1px solid var(--color-divider)"><div style="font-size:40px;font-weight:800;line-height:1">98.5%</div><div class="kick" style="opacity:.55;margin-top:6px">Best model accuracy</div></div>
+    <div style="padding:22px 24px;border-left:1px solid var(--color-divider)"><div style="font-size:40px;font-weight:800;line-height:1">IBM</div><div class="kick" style="opacity:.55;margin-top:6px">RAG &amp; Agentic AI cert.</div></div>
+  </div>
+  <div class="rule"></div>
+  <div style="display:grid;grid-template-columns:1.1fr 1fr">
+    <div style="padding:32px 40px 40px">
+      <div class="kick" style="opacity:.55">Where I am</div>
+      <h3 style="margin:14px 0 10px;font-size:22px">COMSATS University, Wah Campus</h3>
+      <p style="font-size:14px;opacity:.8;margin:0 0 8px">BS Software Engineering, expected Sept 2028. Active member of the ACM Society. Sophomore coursework, with the rest of my time going into AI/ML projects I pick myself.</p>
+      <div class="rulet" style="margin:22px 0"></div>
+      <div class="kick" style="opacity:.55">Certification</div>
+      <h3 style="margin:14px 0 10px;font-size:22px">IBM RAG and Agentic AI</h3>
+      <p style="font-size:14px;opacity:.8;margin:0">Professional Certificate, ten courses, Aug 2026 — prompt design, function calling, LangChain orchestration, multi-agent architectures with CrewAI and LangGraph.</p>
+    </div>
+    <div style="padding:32px 40px 40px;border-left:1px solid var(--color-divider)">
+      <div class="kick" style="opacity:.55;margin-bottom:14px">What I work with</div>
+      <div style="display:grid;grid-template-columns:1fr;gap:0">
+        <div style="display:grid;grid-template-columns:88px 1fr;gap:14px;padding:11px 0;border-top:1px solid var(--color-divider)"><span class="kick" style="opacity:.5;padding-top:3px">AI/ML</span><span style="font-size:13.5px">LangChain · LangGraph · RAG &amp; Agentic RAG · Vector DBs · LLM evaluation · MCP</span></div>
+        <div style="display:grid;grid-template-columns:88px 1fr;gap:14px;padding:11px 0;border-top:1px solid var(--color-divider)"><span class="kick" style="opacity:.5;padding-top:3px">Backend</span><span style="font-size:13.5px">Python · FastAPI · Docker · Apache Airflow · REST</span></div>
+        <div style="display:grid;grid-template-columns:88px 1fr;gap:14px;padding:11px 0;border-top:1px solid var(--color-divider)"><span class="kick" style="opacity:.5;padding-top:3px">Data</span><span style="font-size:13.5px">TensorFlow/Keras · Pandas · NumPy · NLTK · spaCy · SQL · MongoDB</span></div>
+        <div style="display:grid;grid-template-columns:88px 1fr;gap:14px;padding:11px 0;border-top:1px solid var(--color-divider)"><span class="kick" style="opacity:.5;padding-top:3px">Frontend</span><span style="font-size:13.5px">React · TypeScript · React Native</span></div>
+        <div style="display:grid;grid-template-columns:88px 1fr;gap:14px;padding:11px 0;border-top:1px solid var(--color-divider);border-bottom:1px solid var(--color-divider)"><span class="kick" style="opacity:.5;padding-top:3px">3D</span><span style="font-size:13.5px">Blender — modeling, animation, PBR texturing, lighting, cloth sim · DaVinci Resolve</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="rule"></div>
+  <div style="padding:30px 40px 40px">
+    <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:6px"><div class="kick" style="opacity:.55">Selected work</div><a href="#1e" style="font-size:12px;font-weight:800;color:var(--color-accent)">All projects →</a></div>
+    <a href="#1e" style="display:grid;grid-template-columns:44px 1fr 200px 20px;gap:16px;align-items:baseline;padding:18px 0;border-top:1px solid var(--color-divider);color:inherit"><span class="kick" style="opacity:.4">01</span><span><span style="font-size:20px;font-weight:800">RapidlyAI</span><span style="font-size:13px;opacity:.7"> — full-stack AI marketplace, live in production</span></span><span class="kick" style="opacity:.5;text-align:right">React · FastAPI · Azure</span><span style="color:var(--color-accent);font-weight:800;text-align:right">→</span></a>
+    <a href="#1e" style="display:grid;grid-template-columns:44px 1fr 200px 20px;gap:16px;align-items:baseline;padding:18px 0;border-top:1px solid var(--color-divider);color:inherit"><span class="kick" style="opacity:.4">02</span><span><span style="font-size:20px;font-weight:800">Bookora</span><span style="font-size:13px;opacity:.7"> — multimodal RAG chatbot behind a React Native book app</span></span><span class="kick" style="opacity:.5;text-align:right">LangGraph · Vector DB</span><span style="color:var(--color-accent);font-weight:800;text-align:right">→</span></a>
+    <a href="#1e" style="display:grid;grid-template-columns:44px 1fr 200px 20px;gap:16px;align-items:baseline;padding:18px 0;border-top:1px solid var(--color-divider);border-bottom:1px solid var(--color-divider);color:inherit"><span class="kick" style="opacity:.4">03</span><span><span style="font-size:20px;font-weight:800">Heart Disease Detection</span><span style="font-size:13px;opacity:.7"> — 98.54% accuracy, deployed on the FARM stack</span></span><span class="kick" style="opacity:.5;text-align:right">scikit-learn · Docker</span><span style="color:var(--color-accent);font-weight:800;text-align:right">→</span></a>
+  </div>
+</div>
+</div>
+
+<div class="dv-opt" id="1b">
+<div class="dv-olabel"><a class="dv-oid" href="#1b">1b</a>Grid index — modular cells, red name plate, shown in dark theme</div>
+<div class="dv-card pf" style="width:1080px;--color-bg:#1a1918;--color-surface:#262423;--color-text:#f3f2f2;--color-divider:rgba(243,242,242,.32);--color-accent:#ff563c;background:var(--color-bg);color:var(--color-text)">
+  <div class="nav"><span class="nav-brand">M.S.A.</span><a href="#1b" aria-current="page">Home</a><a href="#1d">3D</a><a href="#1f">ML</a><a href="#1f">AgenticAI</a><a href="#1f">Applications</a><span style="width:1px;height:18px;background:var(--color-divider)"></span><a href="#1b" style="font-weight:800;font-size:12px">LIGHT</a></div>
+  <div style="display:grid;grid-template-columns:250px 1.15fr 1fr">
+    <div class="grayscale" style="overflow:hidden;border-right:2px solid var(--color-divider)"><img src="assets/portrait.png" alt="Muhammad Sultan Abbas" style="width:100%;height:100%;object-fit:cover;object-position:50% 20%;filter:contrast(1.05) brightness(.95)"></div>
+    <div style="background:var(--color-accent);color:#1a1918;padding:40px 30px 34px;display:flex;flex-direction:column;justify-content:space-between;min-height:340px">
+      <div class="kick">Islamabad, Pakistan</div>
+      <h1 style="font-size:58px;line-height:.9;letter-spacing:-.035em;margin:0">Muhammad<br>Sultan<br>Abbas</h1>
+      <div style="font-size:14px;font-weight:800;letter-spacing:.02em;margin-top:24px">AI &amp; Software Engineer / 3D Generalist Artist</div>
+    </div>
+    <div style="display:flex;flex-direction:column">
+      <div style="padding:26px 30px;flex:1">
+        <p style="font-size:16px;line-height:1.5;margin:0">Three years of building things that ship: agentic pipelines, RAG systems, ML models behind real endpoints — and a parallel life rendering products in Blender for clients worldwide.</p>
+      </div>
+      <div class="rule"></div>
+      <a href="#1d" style="display:flex;align-items:center;justify-content:space-between;padding:22px 30px;color:var(--color-accent);font-family:var(--font-heading);font-weight:800;font-size:22px"><span>Explore the 3D work</span><span>→</span></a>
+      <div class="rule"></div>
+      <a href="#1f" style="display:flex;align-items:center;justify-content:space-between;padding:22px 30px;color:inherit;font-family:var(--font-heading);font-weight:800;font-size:22px"><span>AI agents you can talk to</span><span style="opacity:.45">→</span></a>
+    </div>
+  </div>
+  <div class="rule"></div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr)">
+    <div style="padding:26px 30px 30px">
+      <div class="kick" style="color:var(--color-accent)">Education</div>
+      <h4 style="margin:12px 0 8px;font-size:19px">COMSATS University<br>Wah Campus</h4>
+      <p style="font-size:13px;opacity:.75;margin:0">BS Software Engineering · expected Sept 2028 · ACM Society member</p>
+    </div>
+    <div style="padding:26px 30px 30px;border-left:1px solid var(--color-divider)">
+      <div class="kick" style="color:var(--color-accent)">Certification</div>
+      <h4 style="margin:12px 0 8px;font-size:19px">IBM RAG and<br>Agentic AI</h4>
+      <p style="font-size:13px;opacity:.75;margin:0">Professional Certificate, 10 courses · LangChain, CrewAI, LangGraph, multimodal AI</p>
+    </div>
+    <div style="padding:26px 30px 30px;border-left:1px solid var(--color-divider)">
+      <div class="kick" style="color:var(--color-accent)">Numbers</div>
+      <div style="display:flex;gap:26px;margin-top:14px">
+        <div><div style="font-size:34px;font-weight:800;line-height:1">3+</div><div class="kick" style="opacity:.55;margin-top:4px">Years</div></div>
+        <div><div style="font-size:34px;font-weight:800;line-height:1">11</div><div class="kick" style="opacity:.55;margin-top:4px">Projects</div></div>
+        <div><div style="font-size:34px;font-weight:800;line-height:1">4</div><div class="kick" style="opacity:.55;margin-top:4px">Domains</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="rule"></div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr)">
+    <div style="padding:22px 24px"><div class="kick" style="opacity:.45;margin-bottom:10px">01 / AI &amp; ML</div><div style="font-size:13px;line-height:1.6">LangChain<br>LangGraph<br>RAG &amp; Agentic RAG<br>Vector databases<br>LLM evaluation</div></div>
+    <div style="padding:22px 24px;border-left:1px solid var(--color-divider)"><div class="kick" style="opacity:.45;margin-bottom:10px">02 / Backend</div><div style="font-size:13px;line-height:1.6">Python<br>FastAPI<br>Docker<br>Apache Airflow<br>REST APIs</div></div>
+    <div style="padding:22px 24px;border-left:1px solid var(--color-divider)"><div class="kick" style="opacity:.45;margin-bottom:10px">03 / Frontend</div><div style="font-size:13px;line-height:1.6">React<br>TypeScript<br>React Native<br>SQL · MongoDB<br>Azure</div></div>
+    <div style="padding:22px 24px;border-left:1px solid var(--color-divider)"><div class="kick" style="opacity:.45;margin-bottom:10px">04 / 3D</div><div style="font-size:13px;line-height:1.6">Blender<br>PBR texturing<br>Lighting<br>Cloth simulation<br>DaVinci Resolve</div></div>
+  </div>
+</div>
+</div>
+</div>
+
+<div class="dv-grp">3D page — gallery &amp; viewer</div>
+<div class="dv-opts">
+
+<div class="dv-opt" id="1c">
+<div class="dv-olabel"><a class="dv-oid" href="#1c">1c</a>Viewport first — one big stage, numbered model rail, handler controls under it</div>
+<div class="dv-card pf" style="width:1080px;background:var(--color-bg);color:var(--color-text)">
+  <div class="nav"><span class="nav-brand">SULTAN ABBAS</span><a href="#1a">Home</a><a href="#1c" aria-current="page">3D</a><a href="#1e">ML</a><a href="#1e">AgenticAI</a><a href="#1e">Applications</a></div>
+  <div style="display:flex;align-items:baseline;justify-content:space-between;padding:26px 32px 20px"><div><div class="kick" style="color:var(--color-accent)">3D Generalist · Blender</div><h2 style="margin:10px 0 0;font-size:34px">Models in the viewport</h2></div><p style="max-width:38ch;font-size:13px;opacity:.75;margin:0">Drag to orbit, scroll to zoom. Each model loads with its own handlers — elastic damping, turntable, exploded view.</p></div>
+  <div class="rule"></div>
+  <div style="display:grid;grid-template-columns:1fr 268px">
+    <div>
+      <div style="height:420px;background:var(--color-surface);position:relative;display:grid;place-items:center;background-image:linear-gradient(color-mix(in srgb,var(--color-text) 7%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--color-text) 7%,transparent) 1px,transparent 1px);background-size:40px 40px">
+        <div style="text-align:center"><div style="width:150px;height:150px;border:2px solid var(--color-divider);margin:0 auto;display:grid;place-items:center"><span class="kick" style="opacity:.45">glTF<br>viewport</span></div><div class="kick" style="opacity:.4;margin-top:14px">Model canvas — three.js mounts here</div></div>
+        <div style="position:absolute;left:16px;top:16px;display:flex;gap:8px"><span class="tag tag-outline">Orbit</span><span class="tag tag-neutral">1.2M tris</span></div>
+        <div style="position:absolute;right:16px;bottom:16px;display:flex;gap:8px"><button class="btn btn-icon btn-secondary" style="background:var(--color-bg)">⤢</button><button class="btn btn-icon btn-secondary" style="background:var(--color-bg)">↺</button><button class="btn btn-icon btn-secondary" style="background:var(--color-bg)">◐</button></div>
+      </div>
+      <div class="rule" style="margin:0"></div>
+      <div style="display:flex;align-items:center;gap:18px;padding:16px 24px">
+        <span class="kick" style="opacity:.5">Handler</span>
+        <div class="seg"><label class="seg-opt"><input type="radio" name="h1c" checked><span>Elastic</span></label><label class="seg-opt"><input type="radio" name="h1c"><span>Damped orbit</span></label><label class="seg-opt"><input type="radio" name="h1c"><span>Turntable</span></label><label class="seg-opt"><input type="radio" name="h1c"><span>Exploded</span></label></div>
+        <a href="#1c" style="margin-left:auto;font-size:12px;font-weight:800;color:var(--color-accent)">Wireframe ⌥W</a>
+      </div>
+      <div class="rule" style="margin:0"></div>
+      <div style="padding:22px 24px 28px"><h4 style="margin:0 0 8px">Sneaker — hard-surface study</h4><p style="font-size:13.5px;opacity:.8;margin:0;max-width:70ch">Subdivision base mesh, PBR leather and rubber, three-point studio lighting. Cloth simulation on the laces. Rendered in Cycles; turntable cut in DaVinci Resolve.</p></div>
+    </div>
+    <div style="border-left:2px solid var(--color-divider)">
+      <div style="padding:14px 18px;border-bottom:1px solid var(--color-divider)"><span class="kick" style="opacity:.5">Models · 08</span></div>
+      <a href="#1c" style="display:grid;grid-template-columns:26px 1fr;gap:12px;padding:14px 18px;border-bottom:1px solid var(--color-divider);background:var(--color-surface);color:inherit"><span class="kick" style="color:var(--color-accent);padding-top:3px">01</span><span><span style="font-weight:800;font-size:14px">Sneaker</span><br><span class="kick" style="opacity:.45">Hard surface</span></span></a>
+      <a href="#1c" style="display:grid;grid-template-columns:26px 1fr;gap:12px;padding:14px 18px;border-bottom:1px solid var(--color-divider);color:inherit"><span class="kick" style="opacity:.4;padding-top:3px">02</span><span><span style="font-weight:800;font-size:14px">Perfume bottle</span><br><span class="kick" style="opacity:.45">Cosmetic</span></span></a>
+      <a href="#1c" style="display:grid;grid-template-columns:26px 1fr;gap:12px;padding:14px 18px;border-bottom:1px solid var(--color-divider);color:inherit"><span class="kick" style="opacity:.4;padding-top:3px">03</span><span><span style="font-weight:800;font-size:14px">Coupé exterior</span><br><span class="kick" style="opacity:.45">Automotive</span></span></a>
+      <a href="#1c" style="display:grid;grid-template-columns:26px 1fr;gap:12px;padding:14px 18px;border-bottom:1px solid var(--color-divider);color:inherit"><span class="kick" style="opacity:.4;padding-top:3px">04</span><span><span style="font-weight:800;font-size:14px">Headphones</span><br><span class="kick" style="opacity:.45">Tech · exploded</span></span></a>
+      <a href="#1c" style="display:grid;grid-template-columns:26px 1fr;gap:12px;padding:14px 18px;border-bottom:1px solid var(--color-divider);color:inherit"><span class="kick" style="opacity:.4;padding-top:3px">05</span><span><span style="font-weight:800;font-size:14px">Drone frame</span><br><span class="kick" style="opacity:.45">Hard surface</span></span></a>
+      <a href="#1c" style="display:grid;grid-template-columns:26px 1fr;gap:12px;padding:14px 18px;border-bottom:1px solid var(--color-divider);color:inherit"><span class="kick" style="opacity:.4;padding-top:3px">06</span><span><span style="font-weight:800;font-size:14px">Lipstick set</span><br><span class="kick" style="opacity:.45">Cosmetic</span></span></a>
+      <div style="padding:16px 18px"><a class="btn btn-primary btn-block" href="#1c">Instagram · sultan.3dart →</a></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="dv-opt" id="1d">
+<div class="dv-olabel"><a class="dv-oid" href="#1d">1d</a>Contact sheet — a grid of stills, click any cell to take over the whole page</div>
+<div class="dv-card pf" style="width:1080px;--color-bg:#1a1918;--color-surface:#262423;--color-text:#f3f2f2;--color-divider:rgba(243,242,242,.32);--color-accent:#ff563c;background:var(--color-bg);color:var(--color-text)">
+  <div class="nav"><span class="nav-brand">M.S.A.</span><a href="#1b">Home</a><a href="#1d" aria-current="page">3D</a><a href="#1f">ML</a><a href="#1f">AgenticAI</a><a href="#1f">Applications</a></div>
+  <div style="display:flex;align-items:flex-end;justify-content:space-between;padding:30px 32px 22px">
+    <h2 style="margin:0;font-size:44px;letter-spacing:-.025em">Eight models,<br>one viewport.</h2>
+    <div style="display:flex;gap:8px;align-items:center"><span class="kick" style="opacity:.5;margin-right:6px">Filter</span><span class="tag tag-accent">All</span><span class="tag tag-neutral" style="background:transparent;border:1px solid var(--color-divider);color:inherit">Automotive</span><span class="tag tag-neutral" style="background:transparent;border:1px solid var(--color-divider);color:inherit">Cosmetic</span><span class="tag tag-neutral" style="background:transparent;border:1px solid var(--color-divider);color:inherit">Hard surface</span></div>
+  </div>
+  <div class="rule" style="margin:0"></div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--color-divider);padding:2px">
+    <a href="#1d" style="background:var(--color-surface);aspect-ratio:1;padding:14px;display:flex;flex-direction:column;justify-content:space-between;color:inherit"><span class="kick" style="opacity:.4">01</span><span style="align-self:center;opacity:.3;font-size:11px;letter-spacing:.1em">STILL</span><span style="font-weight:800;font-size:13px">Sneaker</span></a>
+    <a href="#1d" style="background:var(--color-accent);color:#1a1918;aspect-ratio:1;padding:14px;display:flex;flex-direction:column;justify-content:space-between"><span class="kick">02</span><span style="align-self:center;font-size:11px;letter-spacing:.1em;font-weight:800">LOAD MODEL →</span><span style="font-weight:800;font-size:13px">Perfume bottle</span></a>
+    <a href="#1d" style="background:var(--color-surface);aspect-ratio:1;padding:14px;display:flex;flex-direction:column;justify-content:space-between;color:inherit"><span class="kick" style="opacity:.4">03</span><span style="align-self:center;opacity:.3;font-size:11px;letter-spacing:.1em">STILL</span><span style="font-weight:800;font-size:13px">Coupé exterior</span></a>
+    <a href="#1d" style="background:var(--color-surface);aspect-ratio:1;padding:14px;display:flex;flex-direction:column;justify-content:space-between;color:inherit"><span class="kick" style="opacity:.4">04</span><span style="align-self:center;opacity:.3;font-size:11px;letter-spacing:.1em">STILL</span><span style="font-weight:800;font-size:13px">Headphones</span></a>
+    <a href="#1d" style="background:var(--color-surface);aspect-ratio:1;padding:14px;display:flex;flex-direction:column;justify-content:space-between;color:inherit"><span class="kick" style="opacity:.4">05</span><span style="align-self:center;opacity:.3;font-size:11px;letter-spacing:.1em">STILL</span><span style="font-weight:800;font-size:13px">Drone frame</span></a>
+    <a href="#1d" style="background:var(--color-surface);aspect-ratio:1;padding:14px;display:flex;flex-direction:column;justify-content:space-between;color:inherit"><span class="kick" style="opacity:.4">06</span><span style="align-self:center;opacity:.3;font-size:11px;letter-spacing:.1em">STILL</span><span style="font-weight:800;font-size:13px">Lipstick set</span></a>
+    <a href="#1d" style="background:var(--color-surface);aspect-ratio:1;padding:14px;display:flex;flex-direction:column;justify-content:space-between;color:inherit"><span class="kick" style="opacity:.4">07</span><span style="align-self:center;opacity:.3;font-size:11px;letter-spacing:.1em">STILL</span><span style="font-weight:800;font-size:13px">Watch</span></a>
+    <a href="#1d" style="background:var(--color-surface);aspect-ratio:1;padding:14px;display:flex;flex-direction:column;justify-content:space-between;color:inherit"><span class="kick" style="opacity:.4">08</span><span style="align-self:center;opacity:.3;font-size:11px;letter-spacing:.1em">STILL</span><span style="font-weight:800;font-size:13px">Speaker</span></a>
+  </div>
+  <div class="rule" style="margin:0"></div>
+  <div style="padding:16px 32px;display:flex;align-items:center;gap:16px"><span class="kick" style="opacity:.5">Selected · 02 Perfume bottle</span><span style="opacity:.35">|</span><span style="font-size:13px;opacity:.75">Cycles render · PBR glass and anodised cap · turntable available</span><a class="btn btn-ghost" href="#1d" style="margin-left:auto">Open full-bleed viewer →</a></div>
+</div>
+</div>
+</div>
+
+<div class="dv-grp">Project card treatment — ML / AgenticAI / Applications</div>
+<div class="dv-opts">
+
+<div class="dv-opt" id="1e">
+<div class="dv-olabel"><a class="dv-oid" href="#1e">1e</a>Ruled rows — no fills, the list is the layout</div>
+<div class="dv-card pf" style="width:640px;background:var(--color-bg);color:var(--color-text);padding:26px 28px">
+  <div class="kick" style="color:var(--color-accent);margin-bottom:14px">Machine Learning · 5 projects</div>
+  <a href="#1e" style="display:block;padding:18px 0;border-top:2px solid var(--color-divider);color:inherit">
+    <div style="display:flex;align-items:baseline;gap:12px"><span class="kick" style="opacity:.4">01</span><span style="font-size:21px;font-weight:800">Heart Disease Detection</span><span style="margin-left:auto;color:var(--color-accent);font-weight:800">→</span></div>
+    <p style="font-size:13.5px;opacity:.8;margin:8px 0 10px">Benchmarked three classifiers, shipped Random Forest at 98.54% accuracy behind a FastAPI endpoint with a React front end, containerised in Docker.</p>
+    <div class="kick" style="opacity:.5">scikit-learn · FastAPI · React · Docker</div>
+  </a>
+  <a href="#1e" style="display:block;padding:18px 0;border-top:1px solid var(--color-divider);color:inherit">
+    <div style="display:flex;align-items:baseline;gap:12px"><span class="kick" style="opacity:.4">02</span><span style="font-size:21px;font-weight:800">Weather Pipeline &amp; Temp. Prediction</span><span style="margin-left:auto;color:var(--color-accent);font-weight:800">→</span></div>
+    <p style="font-size:13.5px;opacity:.8;margin:8px 0 10px">1,000 records collected on an Airflow schedule, temporal features engineered, Random Forest at R² 0.996 serialised and deployed.</p>
+    <div class="kick" style="opacity:.5">Airflow · scikit-learn · MongoDB · Docker</div>
+  </a>
+  <a href="#1e" style="display:block;padding:18px 0;border-top:1px solid var(--color-divider);border-bottom:1px solid var(--color-divider);color:inherit">
+    <div style="display:flex;align-items:baseline;gap:12px"><span class="kick" style="opacity:.4">03</span><span style="font-size:21px;font-weight:800">SMS Spam Detection</span><span style="margin-left:auto;color:var(--color-accent);font-weight:800">→</span></div>
+    <p style="font-size:13.5px;opacity:.8;margin:8px 0 10px">Full NLP pipeline on 5,572 messages — stemming, lemmatisation, Bag of Words at 2,500 features — across three classifiers.</p>
+    <div class="kick" style="opacity:.5">NLTK · scikit-learn · Pandas</div>
+  </a>
+</div>
+</div>
+
+<div class="dv-opt" id="1f">
+<div class="dv-olabel"><a class="dv-oid" href="#1f">1f</a>Surface cards — kicker, tags, a metric line; good for agents you can open</div>
+<div class="dv-card pf" style="width:640px;background:var(--color-bg);color:var(--color-text);padding:26px 28px">
+  <div class="kick" style="color:var(--color-accent);margin-bottom:14px">Agentic AI · 3 agents you can try</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+    <div class="card elev-sm" style="padding:18px">
+      <div class="card-kicker">Multimodal RAG</div>
+      <div class="card-title">Bookora</div>
+      <p class="card-body">Reads books and their illustrations, answers with grounded citations, falls back to live web search when the shelf runs out.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-accent">LangGraph</span><span class="tag tag-neutral">Vector DB</span><span class="tag tag-neutral">Tavily</span></div>
+      <div class="card-meta" style="justify-content:space-between;border-top:1px solid var(--color-divider);padding-top:10px;margin-top:4px"><span>Conditional routing · looping</span><span style="color:var(--color-accent);font-weight:800">Chat →</span></div>
+    </div>
+    <div class="card elev-sm" style="padding:18px">
+      <div class="card-kicker">Autonomous research</div>
+      <div class="card-title">Research Agent</div>
+      <p class="card-body">Multi-step tool-calling loop with an LLM judge scoring every answer on relevance, completeness and accuracy.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag tag-accent">LangGraph</span><span class="tag tag-neutral">Tavily API</span><span class="tag tag-neutral">Eval layer</span></div>
+      <div class="card-meta" style="justify-content:space-between;border-top:1px solid var(--color-divider);padding-top:10px;margin-top:4px"><span>Scored reports out</span><span style="color:var(--color-accent);font-weight:800">Chat →</span></div>
+    </div>
+    <div style="grid-column:1/-1;background:var(--color-accent);color:var(--color-bg);padding:18px 20px;display:flex;align-items:center;justify-content:space-between">
+      <div><div class="kick" style="opacity:.8">Email automation</div><div style="font-size:19px;font-weight:800;margin-top:4px">Agentic Workflows</div><div style="font-size:12.5px;opacity:.9;margin-top:4px">Reads, classifies and drafts replies through a LangChain chain of tools.</div></div>
+      <a href="#1f" style="color:var(--color-bg);font-weight:800;font-size:14px">Try it →</a>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="dv-opt" id="1g">
+<div class="dv-olabel"><a class="dv-oid" href="#1g">1g</a>Poster cells — a big numeral per project, red on the live one; best for Applications</div>
+<div class="dv-card pf" style="width:640px;--color-bg:#1a1918;--color-surface:#262423;--color-text:#f3f2f2;--color-divider:rgba(243,242,242,.32);--color-accent:#ff563c;background:var(--color-bg);color:var(--color-text);padding:26px 28px">
+  <div class="kick" style="color:var(--color-accent);margin-bottom:16px">Applications · shipped and live</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--color-divider)">
+    <a href="#1g" style="background:var(--color-accent);color:#1a1918;padding:20px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start"><span style="font-size:44px;font-weight:800;line-height:.85">01</span><span class="kick" style="border:1.5px solid #1a1918;padding:3px 7px">LIVE</span></div>
+      <div><div style="font-size:22px;font-weight:800;letter-spacing:-.02em">RapidlyAI</div><div style="font-size:12.5px;margin-top:5px;line-height:1.45">Full-stack AI agent marketplace — typed React front end, FastAPI backend, Dockerised on Azure.</div><div class="kick" style="margin-top:10px">rapidly-ai.com →</div></div>
+    </a>
+    <a href="#1g" style="background:var(--color-surface);color:inherit;padding:20px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start"><span style="font-size:44px;font-weight:800;line-height:.85;opacity:.3">02</span><span class="kick" style="border:1.5px solid var(--color-divider);padding:3px 7px;opacity:.6">MOBILE</span></div>
+      <div><div style="font-size:22px;font-weight:800;letter-spacing:-.02em">Bookora</div><div style="font-size:12.5px;margin-top:5px;line-height:1.45;opacity:.8">Cross-platform React Native book app with the RAG chatbot wired in over REST.</div><div class="kick" style="margin-top:10px;opacity:.55">github.com/Sultan-Abbas →</div></div>
+    </a>
+    <a href="#1g" style="background:var(--color-surface);color:inherit;padding:20px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start"><span style="font-size:44px;font-weight:800;line-height:.85;opacity:.3">03</span><span class="kick" style="border:1.5px solid var(--color-divider);padding:3px 7px;opacity:.6">DESKTOP</span></div>
+      <div><div style="font-size:22px;font-weight:800;letter-spacing:-.02em">Laboratory Mgmt.</div><div style="font-size:12.5px;margin-top:5px;line-height:1.45;opacity:.8">JavaFX desktop system — patients, test catalogue, referrals, report generation.</div><div class="kick" style="margin-top:10px;opacity:.55">Java · OOP →</div></div>
+    </a>
+    <a href="#1g" style="background:var(--color-surface);color:inherit;padding:20px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start"><span style="font-size:44px;font-weight:800;line-height:.85;opacity:.3">04</span><span class="kick" style="border:1.5px solid var(--color-divider);padding:3px 7px;opacity:.6">WEB APP</span></div>
+      <div><div style="font-size:22px;font-weight:800;letter-spacing:-.02em">Heart Disease</div><div style="font-size:12.5px;margin-top:5px;line-height:1.45;opacity:.8">FARM-stack deployment of the 98.54% Random Forest classifier, containerised.</div><div class="kick" style="margin-top:10px;opacity:.55">FastAPI · React →</div></div>
+    </a>
+  </div>
+</div>
+</div>
+</div>
+
+<div class="dv-grp">Nav &amp; footer</div>
+<div class="dv-opts">
+
+<div class="dv-opt" id="1h">
+<div class="dv-olabel"><a class="dv-oid" href="#1h">1h</a>Quiet bar, three-column footer — the by-the-book Modernist reading</div>
+<div class="dv-card pf" style="width:820px;background:var(--color-bg);color:var(--color-text)">
+  <div class="nav"><span class="nav-brand">SULTAN ABBAS</span><a href="#1h" aria-current="page">Home</a><a href="#1h">3D</a><a href="#1h">ML</a><a href="#1h">AgenticAI</a><a href="#1h">Applications</a><span style="width:1px;height:18px;background:var(--color-divider)"></span><div class="seg" style="margin-left:-4px"><label class="seg-opt" style="padding:4px 9px;font-size:11px"><input type="radio" name="t1h" checked><span>Light</span></label><label class="seg-opt" style="padding:4px 9px;font-size:11px"><input type="radio" name="t1h"><span>Dark</span></label></div></div>
+  <div style="padding:30px 32px;display:grid;place-items:center;min-height:120px"><span class="kick" style="opacity:.35">page content</span></div>
+  <div class="rule" style="margin:0"></div>
+  <div style="display:grid;grid-template-columns:1.3fr 1fr 1fr;padding:30px 32px 24px;gap:24px">
+    <div>
+      <div class="kick" style="color:var(--color-accent);margin-bottom:10px">Contact</div>
+      <a href="#1h" style="font-size:24px;font-weight:800;letter-spacing:-.02em;display:block;color:var(--color-text)">msultanabbas.se<br>@gmail.com</a>
+      <div style="font-size:13px;opacity:.7;margin-top:10px">+92 308 7700052<br>Islamabad, Pakistan</div>
+    </div>
+    <div>
+      <div class="kick" style="opacity:.5;margin-bottom:10px">Elsewhere</div>
+      <div style="display:flex;flex-direction:column;gap:7px;font-size:13.5px">
+        <a href="#1h" style="color:inherit;display:flex;gap:8px;align-items:center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-1-2.6c3-.3 6-1.5 6-6.6a5.2 5.2 0 0 0-1.4-3.6 4.9 4.9 0 0 0-.1-3.7s-1.4-.4-4.5 1.7a12.3 12.3 0 0 0-6.6 0C5.3 1.2 3.9 1.6 3.9 1.6a4.9 4.9 0 0 0-.1 3.7A5.2 5.2 0 0 0 2.4 9c0 5 3 6.2 6 6.6a3.4 3.4 0 0 0-1 2.6V22"/></svg>GitHub · Sultan-Abbas</a>
+        <a href="#1h" style="color:inherit;display:flex;gap:8px;align-items:center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>LinkedIn</a>
+        <a href="#1h" style="color:inherit;display:flex;gap:8px;align-items:center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>sultan.3dart</a>
+      </div>
+    </div>
+    <div>
+      <div class="kick" style="opacity:.5;margin-bottom:10px">Pages</div>
+      <div style="display:flex;flex-direction:column;gap:7px;font-size:13.5px"><a href="#1h" style="color:inherit">Home</a><a href="#1h" style="color:inherit">3D</a><a href="#1h" style="color:inherit">ML</a><a href="#1h" style="color:inherit">AgenticAI</a><a href="#1h" style="color:inherit">Applications</a></div>
+    </div>
+  </div>
+  <div style="display:flex;justify-content:space-between;padding:12px 32px;border-top:1px solid var(--color-divider)"><span class="kick" style="opacity:.45">© 2026 Muhammad Sultan Abbas</span><span class="kick" style="opacity:.45">Built and maintained by hand</span></div>
+</div>
+</div>
+
+<div class="dv-opt" id="1i">
+<div class="dv-olabel"><a class="dv-oid" href="#1i">1i</a>Red plate nav, poster footer — the accent runs as a field once, at the bottom</div>
+<div class="dv-card pf" style="width:820px;background:var(--color-bg);color:var(--color-text)">
+  <div class="nav" style="padding:0;gap:0;align-items:stretch">
+    <span class="nav-brand" style="background:var(--color-accent);color:var(--color-bg);padding:14px 18px;margin-right:auto;display:flex;align-items:center">SULTAN&nbsp;ABBAS</span>
+    <a href="#1i" style="display:flex;align-items:center;padding:0 16px;border-left:1px solid var(--color-divider);font-weight:800;box-shadow:inset 0 -3px 0 var(--color-accent)">Home</a>
+    <a href="#1i" style="display:flex;align-items:center;padding:0 16px;border-left:1px solid var(--color-divider)">3D</a>
+    <a href="#1i" style="display:flex;align-items:center;padding:0 16px;border-left:1px solid var(--color-divider)">ML</a>
+    <a href="#1i" style="display:flex;align-items:center;padding:0 16px;border-left:1px solid var(--color-divider)">AgenticAI</a>
+    <a href="#1i" style="display:flex;align-items:center;padding:0 16px;border-left:1px solid var(--color-divider)">Applications</a>
+    <a href="#1i" style="display:flex;align-items:center;padding:0 14px;border-left:1px solid var(--color-divider)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></a>
+  </div>
+  <div style="padding:30px 32px;display:grid;place-items:center;min-height:120px"><span class="kick" style="opacity:.35">page content</span></div>
+  <div style="background:var(--color-accent);color:var(--color-bg);padding:34px 32px 26px">
+    <div class="kick" style="opacity:.85">Contact</div>
+    <a href="#1i" style="display:block;font-size:46px;font-weight:800;letter-spacing:-.03em;line-height:1;margin:12px 0 0;color:var(--color-bg)">msultanabbas.se@gmail.com</a>
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-top:28px;padding-top:16px;border-top:2px solid color-mix(in srgb,#f3f2f2 55%,transparent)">
+      <div style="font-size:13px;line-height:1.5">+92 308 7700052<br>Islamabad, Pakistan</div>
+      <div style="display:flex;gap:10px">
+        <a href="#1i" class="btn btn-icon" style="border:1.5px solid var(--color-bg);color:var(--color-bg)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-1-2.6c3-.3 6-1.5 6-6.6a5.2 5.2 0 0 0-1.4-3.6 4.9 4.9 0 0 0-.1-3.7s-1.4-.4-4.5 1.7a12.3 12.3 0 0 0-6.6 0C5.3 1.2 3.9 1.6 3.9 1.6a4.9 4.9 0 0 0-.1 3.7A5.2 5.2 0 0 0 2.4 9c0 5 3 6.2 6 6.6a3.4 3.4 0 0 0-1 2.6V22"/></svg></a>
+        <a href="#1i" class="btn btn-icon" style="border:1.5px solid var(--color-bg);color:var(--color-bg)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+        <a href="#1i" class="btn btn-icon" style="border:1.5px solid var(--color-bg);color:var(--color-bg)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+      </div>
+      <span class="kick" style="opacity:.85">© 2026</span>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+
+<p class="dv-next">Try next: "build out <a class="dv-oid" href="#1a">1a</a> as the real Home with <a class="dv-oid" href="#1i">1i</a>'s footer" · "show me <a class="dv-oid" href="#1c">1c</a> in dark" · "more directions for the 3D page"</p>
+</section>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{}"></script>
+</body>
+</html>
