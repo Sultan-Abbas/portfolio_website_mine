@@ -9,7 +9,7 @@ const NAV_ITEMS = [
   { label: 'Home', href: '/' },
   { label: 'Apps', href: '/applications' },
   { label: 'Agents', href: '/agenticai' },
-  { label: 'Models', href: '/ml' },
+  { label: 'ML', href: '/ml' },
   { label: '3D', href: '/3d' }
 ];
 
@@ -26,6 +26,7 @@ export const Navbar: React.FC = () => {
             {item.label}
           </Link>
         ))}
+        <a href="#contact">Contact</a>
       </nav>
       <button type="button" className="nav-theme" onClick={toggleTheme}>
         {themeLabel}

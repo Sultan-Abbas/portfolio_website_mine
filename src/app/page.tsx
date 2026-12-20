@@ -7,7 +7,7 @@ import { APPLICATIONS, CERTIFICATE, EXPERIENCE, PERSON, SKILLS } from '@/data/re
 const WORK = [
   { title: 'Rapidly.ai', note: 'AI agent marketplace', href: '/applications#rapidly', face: 'red', big: '', logo: 'rapidly' },
   { title: 'MajlisLink', note: 'Milestone payments for B2B services', href: '/applications#majlislink', face: 'paper', big: '', logo: 'majlislink' },
-  { title: 'Taskit', note: 'Offline-first study planner', href: '/applications#taskit', face: 'black', big: '', logo: 'taskit' },
+  { title: 'Taskit', note: 'Agentic planner, works offline', href: '/applications#taskit', face: 'black', big: '', logo: 'taskit' },
   { title: 'Bookora', note: 'Chatbot that reads your books', href: '/agenticai#bookora', face: 'grey', big: 'Ask the book' },
   { title: 'Heart Disease Detection', note: 'Random Forest, deployed', href: '/ml#heart', face: 'black', big: '98.54%' },
   { title: 'Weather Pipeline', note: 'Temperature model with Airflow ETL', href: '/ml#weather', face: 'red', big: 'R² 0.996' }
@@ -34,6 +34,10 @@ export default function HomePage() {
           </svg>
         </div>
         <Shapes />
+        <div className="hero-actions">
+          <a className="btn" href="#work">See my work</a>
+          <a className="btn btn-outline" href="#contact">Contact me</a>
+        </div>
       </section>
 
       <section className="intro wrap">
@@ -97,7 +101,7 @@ export default function HomePage() {
         </div>
       </TornBand>
 
-      <section className="work wrap">
+      <section id="work" className="work wrap">
         <h2 className="display">The work</h2>
         <div className="polaroids">
           {WORK.map((w) => (

@@ -5,7 +5,7 @@ import { COURSERA_CERT_URL, RAPIDLY_AI_URL } from '@/config/env';
 export const PERSON = {
   name: 'Muhammad Sultan Abbas',
   location: 'Islamabad, Pakistan',
-  cv: '/Muhammad_Sultan_Abbas_CV.docx',
+  cv: '/Muhammad_Sultan_Abbas_CV.pdf',
   instagram: 'https://www.instagram.com/sultan.3dart/'
 };
 
@@ -50,6 +50,7 @@ export interface Project {
   facts: { value: string; label: string }[];
   link?: { href: string; label: string };
   logo?: { src: string; width: number; height: number };
+  screens?: { src: string; alt: string; caption: string }[];
 }
 
 export const APPLICATIONS: Project[] = [
@@ -94,7 +95,13 @@ export const APPLICATIONS: Project[] = [
     id: 'taskit',
     title: 'Taskit',
     logo: { src: '/assets/taskit-logo.webp', width: 512, height: 512 },
-    kind: 'Offline-first study planner with an AI assistant',
+    screens: [
+      { src: '/assets/taskit-tasks.webp', caption: 'Today at a glance', alt: 'Taskit home screen listing overdue tasks and tasks due today' },
+      { src: '/assets/taskit-assistant.webp', caption: 'Ask for a plan', alt: 'Taskit assistant with suggested requests such as Teach me React in 7 days' },
+      { src: '/assets/taskit-plan.webp', caption: 'Follow the plan', alt: 'Taskit plan screen charting planned and finished tasks for Data Structures' },
+      { src: '/assets/taskit-calendar.webp', caption: 'See the month', alt: 'Taskit calendar for December 2026 with the day’s tasks below' }
+    ],
+    kind: 'Agentic planner for studying, works offline',
     when: 'Dec 2026',
     summary:
       'A Flutter study planner for Android and web, built in a team of two. It turns a learning goal into daily tasks students can track, even without internet.',

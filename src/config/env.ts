@@ -5,6 +5,9 @@ export const ENV = {
   RAPIDLY_AI_URL:
     process.env.NEXT_PUBLIC_RAPIDLY_AI_URL ||
     'https://www.rapidly-ai.com',
+  SITE_URL:
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    'https://portfolio-website-mine-omega.vercel.app',
   GITHUB_URL:
     process.env.NEXT_PUBLIC_GITHUB_URL ||
     'https://github.com/Sultan-Abbas',

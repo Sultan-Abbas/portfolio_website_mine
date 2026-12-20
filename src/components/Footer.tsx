@@ -4,7 +4,7 @@ import { PERSON } from '@/data/resume';
 import { Shapes } from '@/components/Art';
 
 export const Footer: React.FC = () => (
-  <footer className="footer wrap">
+  <footer id="contact" className="footer wrap">
     <h2>Contact</h2>
     <a className="footer-mail" href={`mailto:${ENV.EMAIL}`}>
       {ENV.EMAIL}

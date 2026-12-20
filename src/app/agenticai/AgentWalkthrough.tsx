@@ -23,7 +23,7 @@ const FLOWS = [
     ]
   },
   {
-    name: 'Taskit assistant',
+    name: 'Taskit agentic planner',
     steps: [
       { title: 'Goal', body: 'A student types what they want to learn.' },
       { title: 'Draft', body: 'The agent turns the goal into a day-by-day plan.' },

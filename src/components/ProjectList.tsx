@@ -40,6 +40,17 @@ export const ProjectList: React.FC<{ projects: Project[] }> = ({ projects }) => 
             </a>
           )}
         </div>
+        {p.screens && (
+          <ul className="screens">
+            {p.screens.map((s) => (
+              <li key={s.src}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={s.src} alt={s.alt} width={375} height={812} loading="lazy" />
+                <span>{s.caption}</span>
+              </li>
+            ))}
+          </ul>
+        )}
       </article>
     ))}
   </div>
