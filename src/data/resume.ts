@@ -133,6 +133,36 @@ export const APPLICATIONS: Project[] = [
 
 export const AGENTS: Project[] = [
   {
+    id: 'rapidly',
+    title: 'Rapidly.ai agents',
+    kind: 'Support, sales, tutor, content and research',
+    when: 'Aug 2026 – Present',
+    summary: 'Five live agents that people can chat with in the Rapidly.ai marketplace, running on their own agent server.',
+    points: [
+      'Built with LangGraph, with replies streamed over WebSockets.',
+      'Web search for live information, and output checks before users rely on a response.',
+      'Chats protected by short-lived access tickets, prompt-injection checks, personal-data redaction and per-user token limits.'
+    ],
+    stack: ['LangGraph', 'FastAPI', 'WebSockets', 'Docker', 'Azure'],
+    facts: [{ value: '5', label: 'live agents' }],
+    link: { href: RAPIDLY_AI_URL, label: 'Visit Rapidly.ai' }
+  },
+  {
+    id: 'taskit',
+    title: 'Taskit planner',
+    kind: 'Agentic planner inside a study app',
+    when: 'Dec 2026',
+    summary: 'An agent that turns a learning goal into a day-by-day plan and adds it to the student’s tasks.',
+    points: [
+      'Built with FastAPI, LangGraph, MCP tools and Groq.',
+      'Saves a plan only after the user agrees.',
+      'Can add data but never edit or delete it.'
+    ],
+    stack: ['FastAPI', 'LangGraph', 'MCP', 'Groq', 'Vercel'],
+    facts: [],
+    link: { href: '/applications#taskit', label: 'See the Taskit app' }
+  },
+  {
     id: 'bookora',
     title: 'Bookora',
     kind: 'AI chatbot behind a React Native book app',

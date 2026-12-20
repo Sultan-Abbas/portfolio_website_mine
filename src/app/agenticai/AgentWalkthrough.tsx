@@ -1,9 +1,22 @@
 'use client';
 
 import React, { useState } from 'react';
+import { AgentIcon, type AgentId } from './AgentIcon';
 
-const FLOWS = [
+const FLOWS: { id: AgentId; name: string; steps: { title: string; body: string }[] }[] = [
   {
+    id: 'rapidly',
+    name: 'Rapidly.ai agents',
+    steps: [
+      { title: 'Connect', body: 'You pick an agent, and a short-lived access ticket opens the chat.' },
+      { title: 'Guard', body: 'Messages are checked for prompt injection, and personal data is redacted.' },
+      { title: 'Work', body: 'A LangGraph agent handles the request and searches the web when it needs to.' },
+      { title: 'Stream', body: 'The reply streams back over a WebSocket, within your token limit.' },
+      { title: 'Check', body: 'Output checks run before you rely on the answer.' }
+    ]
+  },
+  {
+    id: 'research',
     name: 'Research agent',
     steps: [
       { title: 'Question', body: 'You ask something that needs current information.' },
@@ -14,6 +27,7 @@ const FLOWS = [
     ]
   },
   {
+    id: 'bookora',
     name: 'Bookora',
     steps: [
       { title: 'Question', body: 'A reader asks about a book from the mobile app.' },
@@ -23,6 +37,7 @@ const FLOWS = [
     ]
   },
   {
+    id: 'taskit',
     name: 'Taskit agentic planner',
     steps: [
       { title: 'Goal', body: 'A student types what they want to learn.' },
@@ -36,7 +51,7 @@ const FLOWS = [
 export const AgentWalkthrough: React.FC = () => {
   const [flow, setFlow] = useState(0);
   const [step, setStep] = useState(0);
-  const { steps } = FLOWS[flow];
+  const { id, steps } = FLOWS[flow];
   const last = step === steps.length - 1;
 
   return (
@@ -67,6 +82,7 @@ export const AgentWalkthrough: React.FC = () => {
         ))}
       </ol>
       <div className="walk-detail">
+        <AgentIcon id={id} />
         <p aria-live="polite">{steps[step].body}</p>
         <button type="button" className="btn" onClick={() => setStep(last ? 0 : step + 1)}>
           {last ? 'Start over' : 'Next step'}

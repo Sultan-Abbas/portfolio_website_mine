@@ -1,11 +1,12 @@
 import React from 'react';
 import type { Project } from '@/data/resume';
 
-export const ProjectList: React.FC<{ projects: Project[] }> = ({ projects }) => (
+export const ProjectList: React.FC<{ projects: Project[]; icon?: (id: string) => React.ReactNode }> = ({ projects, icon }) => (
   <div className="projects">
     {projects.map((p) => (
       <article key={p.id} id={p.id} className="project">
         <header>
+          {icon?.(p.id)}
           {p.logo && (
             // eslint-disable-next-line @next/next/no-img-element
             <img className={`project-logo logo-${p.id}`} src={p.logo.src} alt={`${p.title} logo`} width={p.logo.width} height={p.logo.height} />
@@ -35,7 +36,7 @@ export const ProjectList: React.FC<{ projects: Project[] }> = ({ projects }) => 
           )}
           <p className="muted">{p.stack.join(', ')}</p>
           {p.link && (
-            <a className="btn" href={p.link.href} target="_blank" rel="noopener noreferrer">
+            <a className="btn" href={p.link.href} {...(p.link.href.startsWith('/') ? {} : { target: '_blank', rel: 'noopener noreferrer' })}>
               {p.link.label}
             </a>
           )}
