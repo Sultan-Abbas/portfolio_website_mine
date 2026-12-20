@@ -2,16 +2,16 @@ import React from 'react';
 import Link from 'next/link';
 import { Bust, Selection, Shapes, SkillIcon, TornBand } from '@/components/Art';
 import { ICONS } from '@/data/art';
-import { CERTIFICATE, EXPERIENCE, PERSON, SKILLS } from '@/data/resume';
+import { APPLICATIONS, CERTIFICATE, EXPERIENCE, PERSON, SKILLS } from '@/data/resume';
 
 const WORK = [
-  { title: 'Rapidly.ai', note: 'AI agent marketplace', href: '/applications#rapidly', face: 'photo', big: '' },
-  { title: 'MajlisLink', note: 'Milestone payments for B2B services', href: '/applications#majlislink', face: 'red', big: 'Paid when approved' },
-  { title: 'Taskit', note: 'Offline-first study planner', href: '/applications#taskit', face: 'black', big: 'Goal in, daily plan out' },
+  { title: 'Rapidly.ai', note: 'AI agent marketplace', href: '/applications#rapidly', face: 'red', big: '', logo: 'rapidly' },
+  { title: 'MajlisLink', note: 'Milestone payments for B2B services', href: '/applications#majlislink', face: 'paper', big: '', logo: 'majlislink' },
+  { title: 'Taskit', note: 'Offline-first study planner', href: '/applications#taskit', face: 'black', big: '', logo: 'taskit' },
   { title: 'Bookora', note: 'Chatbot that reads your books', href: '/agenticai#bookora', face: 'grey', big: 'Ask the book' },
   { title: 'Heart Disease Detection', note: 'Random Forest, deployed', href: '/ml#heart', face: 'black', big: '98.54%' },
   { title: 'Weather Pipeline', note: 'Temperature model with Airflow ETL', href: '/ml#weather', face: 'red', big: 'R² 0.996' }
-];
+].map((w) => ({ ...w, logo: APPLICATIONS.find((p) => p.id === w.logo)?.logo }));
 
 export default function HomePage() {
   return (
@@ -103,9 +103,9 @@ export default function HomePage() {
           {WORK.map((w) => (
             <Link key={w.title} href={w.href} className="polaroid">
               <span className={`polaroid-face face-${w.face}`}>
-                {w.face === 'photo' ? (
+                {w.logo ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src="/assets/rapidly.webp" alt="Rapidly.ai home page" width={760} height={633} loading="lazy" />
+                  <img className="polaroid-logo" src={w.logo.src} alt="" width={w.logo.width} height={w.logo.height} loading="lazy" />
                 ) : (
                   <span>{w.big}</span>
                 )}

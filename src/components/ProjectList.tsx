@@ -6,6 +6,10 @@ export const ProjectList: React.FC<{ projects: Project[] }> = ({ projects }) => 
     {projects.map((p) => (
       <article key={p.id} id={p.id} className="project">
         <header>
+          {p.logo && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img className={`project-logo logo-${p.id}`} src={p.logo.src} alt={`${p.title} logo`} width={p.logo.width} height={p.logo.height} />
+          )}
           <h2>{p.title}</h2>
           <p className="project-kind">{p.kind}</p>
           {p.when && <p className="muted">{p.when}</p>}

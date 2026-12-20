@@ -49,12 +49,14 @@ export interface Project {
   /** Headline numbers shown beside the title. */
   facts: { value: string; label: string }[];
   link?: { href: string; label: string };
+  logo?: { src: string; width: number; height: number };
 }
 
 export const APPLICATIONS: Project[] = [
   {
     id: 'rapidly',
     title: 'Rapidly.ai',
+    logo: { src: '/assets/rapidly-logo.webp', width: 512, height: 512 },
     kind: 'AI agent marketplace',
     when: 'Aug 2026 – Present',
     summary:
@@ -74,6 +76,7 @@ export const APPLICATIONS: Project[] = [
   {
     id: 'majlislink',
     title: 'MajlisLink',
+    logo: { src: '/assets/majlislink-logo.webp', width: 396, height: 468 },
     kind: 'B2B service marketplace, UAE',
     when: 'Sep 2026 – Present',
     summary:
@@ -90,6 +93,7 @@ export const APPLICATIONS: Project[] = [
   {
     id: 'taskit',
     title: 'Taskit',
+    logo: { src: '/assets/taskit-logo.webp', width: 512, height: 512 },
     kind: 'Offline-first study planner with an AI assistant',
     when: 'Dec 2026',
     summary:
