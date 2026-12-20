@@ -77,6 +77,7 @@ export default function HomePage() {
                 <h3>{job.dates}</h3>
                 <p><strong>{job.role}</strong></p>
                 <p>{job.company}</p>
+                <p className="muted">{job.note}</p>
               </div>
             ))}
           </div>

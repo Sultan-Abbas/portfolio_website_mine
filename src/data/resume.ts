@@ -13,12 +13,14 @@ export interface Job {
   dates: string;
   role: string;
   company: string;
+  /** One line on what the job involves. */
+  note: string;
 }
 
 export const EXPERIENCE: Job[] = [
-  { dates: 'Sep 2026 – Present', role: 'Full Stack Mobile App Developer', company: 'Majlis Al Ruwad (MajlisLink)' },
-  { dates: 'Aug 2026 – Present', role: 'Full Stack AI Engineer & Developer', company: 'Rapidly.ai' },
-  { dates: 'Jan 2021 – Present', role: 'Freelance 3D Generalist Artist', company: 'Fiverr' }
+  { dates: 'Sep 2026 – Present', role: 'Full Stack Mobile App Developer', company: 'Majlis Al Ruwad (MajlisLink)', note: 'Flutter app, API and payments for a B2B marketplace in the UAE.' },
+  { dates: 'Aug 2026 – Present', role: 'Full Stack AI Engineer & Developer', company: 'Rapidly.ai', note: 'Marketplace of 31 AI agents, from customer app to agent server.' },
+  { dates: 'Jan 2021 – Present', role: 'Freelance 3D Generalist Artist', company: 'Fiverr', note: 'Product models, animations and photoreal renders for clients worldwide.' }
 ];
 
 export const SKILLS: { group: string; items: string }[] = [
@@ -95,7 +97,7 @@ export const APPLICATIONS: Project[] = [
     points: [
       'Saves to the device first with Hive, then syncs both ways with Supabase in the background.',
       'An assistant built with FastAPI, LangGraph, MCP tools and Groq drafts a day-by-day plan and saves it only after the user agrees. It can add data but never edit or delete it.',
-      'Subtasks, reminders, a calendar, progress charts and guest access.'
+      'Sign-in, password reset, profiles and guest access, plus subtasks, reminders, a calendar and progress charts.'
     ],
     stack: ['Flutter', 'Dart', 'Provider', 'GoRouter', 'Hive', 'Supabase', 'FastAPI', 'LangGraph', 'MCP', 'Groq', 'Vercel'],
     facts: [
@@ -111,7 +113,7 @@ export const APPLICATIONS: Project[] = [
     id: 'lms',
     title: 'Laboratory Management System',
     kind: 'Desktop application',
-    summary: 'A full desktop system for running a laboratory, built on core object-oriented principles.',
+    summary: 'A full desktop system for running a laboratory, built on encapsulation, inheritance, polymorphism and abstraction.',
     points: ['Patient management, test catalogue, referral tracking and report generation.'],
     stack: ['Java', 'JavaFX', 'OOP'],
     facts: []
@@ -171,7 +173,7 @@ export const MODELS: Project[] = [
       'Benchmarked three classifiers and deployed the Random Forest as a production web app: FastAPI backend, React frontend, containerised with Docker.',
     points: [
       'Logistic Regression 85.4%, KNN 74.6%, Random Forest 98.5%.',
-      '0.99 F1, 1.00 precision and 0.98 recall, with zero false positives on the Disease class.'
+      '0.99 F1, 1.00 precision and 0.98 recall, with zero false positives on the Disease class. The Healthy class reached 0.97 precision and 1.00 recall.'
     ],
     stack: ['Python', 'scikit-learn', 'FastAPI', 'React', 'Docker', 'Pandas', 'NumPy'],
     facts: [{ value: '98.54%', label: 'accuracy' }]
@@ -185,7 +187,7 @@ export const MODELS: Project[] = [
     points: [
       'Temporal features from timestamps and one-hot encoding with a sklearn ColumnTransformer.',
       'R² of 0.686 for Lasso, 0.959 for Linear Regression and 0.996 for Random Forest, tuned with GridSearchCV.',
-      'FastAPI inference backend and React frontend, containerised with Docker.'
+      'Model and preprocessor serialised with pickle, served by a FastAPI backend and React frontend in Docker.'
     ],
     stack: ['Python', 'Apache Airflow', 'scikit-learn', 'FastAPI', 'React', 'Docker', 'Pandas', 'NumPy', 'SQL', 'MongoDB'],
     facts: [{ value: '0.996', label: 'R² on temperature' }],
@@ -233,6 +235,6 @@ export const MODELS: Project[] = [
 export const CERTIFICATE = {
   title: 'IBM RAG and Agentic AI',
   meta: 'Professional Certificate, Aug 2026',
-  body: 'Ten courses from IBM via Coursera on RAG, agentic and multimodal AI: prompt design, function calling, LangChain orchestration, and multi-agent systems with CrewAI and LangGraph.',
+  body: 'Ten courses from IBM via Coursera on RAG, agentic and multimodal AI: prompt design, function calling, LangChain orchestration, and collaborative agents with memory and feedback loops in CrewAI and LangGraph.',
   href: COURSERA_CERT_URL
 };

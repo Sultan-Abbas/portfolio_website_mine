@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Archivo } from 'next/font/google';
 import './globals.css';
 import { ThemeProvider } from '@/context/ThemeContext';
@@ -22,6 +22,8 @@ export const metadata: Metadata = {
   }
 };
 
+export const viewport: Viewport = { themeColor: '#e7e7e7' };
+
 export default function RootLayout({
   children
 }: {
@@ -29,11 +31,13 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={archivo.variable} suppressHydrationWarning>
-      <head>
-        <meta charSet="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-      </head>
-      <body>
+      <body suppressHydrationWarning>
+        {/* Apply the saved theme before first paint so dark mode does not flash light. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "try{if(localStorage.getItem('msa-theme')==='dark')document.body.dataset.theme='dark'}catch(e){}"
+          }}
+        />
         <ThemeProvider>
           <div className="page">
             <Navbar />

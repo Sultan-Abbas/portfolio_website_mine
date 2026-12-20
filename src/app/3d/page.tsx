@@ -1,134 +1,52 @@
-'use client';
-
-import React, { useState } from 'react';
-import { Selection } from '@/components/Art';
+import React from 'react';
+import { Shapes, TornBand } from '@/components/Art';
 import { PageTitle } from '@/components/ProjectList';
 import { PERSON } from '@/data/resume';
+import { Studio } from './Studio';
 
-interface ModelItem {
-  title: string;
-  category: string;
-  tris: string;
-  body: string;
-}
+export const metadata = { title: '3D | Sultan Abbas' };
 
-const MODELS: ModelItem[] = [
-  {
-    title: 'Sneaker',
-    category: 'Hard surface',
-    tris: '1.2M tris',
-    body: 'Subdivision base mesh with PBR leather and rubber, three-point studio lighting and a cloth simulation on the laces. Rendered in Cycles; the turntable was cut in DaVinci Resolve.'
-  },
-  {
-    title: 'Perfume bottle',
-    category: 'Cosmetic',
-    tris: '480K tris',
-    body: 'Refractive glass with a dispersion shader, anodised aluminium cap and a studio HDRI. Built for a cosmetics client\'s launch stills.'
-  },
-  {
-    title: 'Coupé exterior',
-    category: 'Automotive',
-    tris: '3.4M tris',
-    body: 'Full exterior body panels with clean edge flow for reflections, automotive clearcoat shading and a driving-plate lighting rig.'
-  },
-  {
-    title: 'Headphones',
-    category: 'Tech, exploded view',
-    tris: '760K tris',
-    body: 'Assembly modelled part by part so the exploded view separates the driver, cup and headband along their own axes.'
-  },
-  {
-    title: 'Drone frame',
-    category: 'Hard surface',
-    tris: '1.1M tris',
-    body: 'Carbon-fibre weave via anisotropic shading, bolted joins modelled rather than baked, and an animated rotor turntable.'
-  },
-  {
-    title: 'Lipstick set',
-    category: 'Cosmetic',
-    tris: '310K tris',
-    body: 'Brushed metal casing and satin bullet, arranged as a three-product family with a soft gradient sweep light.'
-  },
-  {
-    title: 'Watch',
-    category: 'Product',
-    tris: '890K tris',
-    body: 'Sapphire crystal with layered refraction, machined case chamfers and a stitched leather strap under cloth simulation.'
-  },
-  {
-    title: 'Speaker',
-    category: 'Tech',
-    tris: '640K tris',
-    body: 'Perforated grille as real geometry, woven fabric wrap, and a turntable timed to the client\'s product reveal cut.'
-  }
+const STEPS = [
+  { title: 'Brief', body: 'I turn your creative brief into a clear plan for the shots.' },
+  { title: 'Model', body: 'The product is built in Blender and UV mapped, ready for texture.' },
+  { title: 'Light', body: 'PBR materials, lighting and any cloth simulation go in.' },
+  { title: 'Deliver', body: 'You get renders, turntables or animation, ready for production.' }
 ];
-
-const SERVICES = [
-  'Models and animation for automotive, tech, cosmetic and hard-surface products.',
-  'Product animations, turntables and exploded views, delivered to tight deadlines.',
-  'PBR texturing, UV mapping, lighting setups and cloth simulation for photoreal renders.',
-  'The whole project, from the client brief to production-ready assets.'
-];
-
-const CUBE_FACES = ['front', 'back', 'left', 'right', 'top', 'bottom'];
 
 export default function ThreeDPage() {
-  const [selected, setSelected] = useState(0);
-  const [wireframe, setWireframe] = useState(false);
-  const [rotation, setRotation] = useState(35);
-  const model = MODELS[selected];
-
   return (
     <>
       <PageTitle title="3D">
-        Freelance 3D generalist on Fiverr since January 2021, working in Blender for clients worldwide.
+        Freelance 3D generalist on Fiverr since January 2021, working in Blender for automotive, tech, cosmetic and
+        hard-surface clients worldwide.
       </PageTitle>
 
-      <section className="viewer wrap">
-        <div>
-          <Selection className="viewport">
-            {/* Placeholder cube: swap in real renders or glTF models when they are available. */}
-            <div
-              className={wireframe ? 'cube is-wire' : 'cube'}
-              style={{ transform: `rotateX(-24deg) rotateY(${rotation}deg)` }}
-              aria-hidden="true"
-            >
-              {CUBE_FACES.map((f) => (
-                <i key={f} className={`cube-${f}`} />
-              ))}
-            </div>
-          </Selection>
-          <div className="choices">
-            <button type="button" onClick={() => setRotation((r) => r + 45)}>Rotate</button>
-            <button type="button" aria-pressed={wireframe} onClick={() => setWireframe(!wireframe)}>Wireframe</button>
-            <button type="button" onClick={() => setRotation(35)}>Reset view</button>
-          </div>
-        </div>
-        <div>
-          <div aria-live="polite">
-            <h2>{model.title}</h2>
-            <p className="project-kind">{model.category}, {model.tris}</p>
-            <p>{model.body}</p>
-          </div>
-          <div className="choices model-list" role="group" aria-label="Choose a model">
-            {MODELS.map((m, i) => (
-              <button key={m.title} type="button" aria-pressed={i === selected} onClick={() => setSelected(i)}>
-                {m.title}
-              </button>
-            ))}
-          </div>
-        </div>
+      <TornBand className="band-studio">
+        <Studio />
+      </TornBand>
+      <p className="studio-note wrap">
+        These are simple demo models that run live in your browser. My finished client work is on Instagram.
+      </p>
+
+      <section className="steps wrap">
+        <h2>From brief to final render</h2>
+        <ol>
+          {STEPS.map((s) => (
+            <li key={s.title}>
+              <h3>{s.title}</h3>
+              <p>{s.body}</p>
+            </li>
+          ))}
+        </ol>
       </section>
 
-      <section className="services wrap">
-        <h2>What I do for clients</h2>
-        <ul>
-          {SERVICES.map((s) => (
-            <li key={s}>{s}</li>
-          ))}
-        </ul>
-        <a className="btn" href={PERSON.instagram} target="_blank" rel="noopener noreferrer">See the renders on Instagram</a>
-      </section>
+      <a className="insta" href={PERSON.instagram} target="_blank" rel="noopener noreferrer">
+        <span className="wrap">
+          <strong>See the renders</strong>
+          <span>@sultan.3dart on Instagram</span>
+          <Shapes />
+        </span>
+      </a>
     </>
   );
 }
