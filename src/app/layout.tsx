@@ -14,16 +14,7 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image' },
   title: 'Muhammad Sultan Abbas | AI & Software Engineer, 3D Artist',
   description: 'Portfolio of Muhammad Sultan Abbas - AI & Software Engineer, RAG & Agentic AI Specialist, and 3D Generalist.',
-  keywords: ['Muhammad Sultan Abbas', 'AI Engineer', 'Software Engineer', '3D Generalist', 'LangChain', 'LangGraph', 'Next.js', 'React', 'Blender'],
-  icons: {
-    icon: [
-      { url: '/icon.svg', type: 'image/svg+xml' }
-    ],
-    shortcut: ['/icon.svg'],
-    apple: [
-      { url: '/icon.svg', type: 'image/svg+xml' }
-    ]
-  }
+  keywords: ['Muhammad Sultan Abbas', 'AI Engineer', 'Software Engineer', '3D Generalist', 'LangChain', 'LangGraph', 'Next.js', 'React', 'Blender']
 };
 
 export const viewport: Viewport = { themeColor: '#e7e7e7' };
