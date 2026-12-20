@@ -1,210 +1,143 @@
-'use client';
-
 import React from 'react';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
-import { COURSERA_CERT_URL } from '@/config/env';
+import { Bust, Selection, Shapes, SkillIcon, TornBand } from '@/components/Art';
+import { ICONS } from '@/data/art';
+import { CERTIFICATE, EXPERIENCE, PERSON, SKILLS } from '@/data/resume';
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.1,
-      delayChildren: 0.05
-    }
-  }
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 16 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.45, ease: [0.25, 1, 0.5, 1] as const }
-  }
-};
+const WORK = [
+  { title: 'Rapidly.ai', note: 'AI agent marketplace', href: '/applications#rapidly', face: 'photo', big: '' },
+  { title: 'MajlisLink', note: 'Milestone payments for B2B services', href: '/applications#majlislink', face: 'red', big: 'Paid when approved' },
+  { title: 'Taskit', note: 'Offline-first study planner', href: '/applications#taskit', face: 'black', big: 'Goal in, daily plan out' },
+  { title: 'Bookora', note: 'Chatbot that reads your books', href: '/agenticai#bookora', face: 'grey', big: 'Ask the book' },
+  { title: 'Heart Disease Detection', note: 'Random Forest, deployed', href: '/ml#heart', face: 'black', big: '98.54%' },
+  { title: 'Weather Pipeline', note: 'Temperature model with Airflow ETL', href: '/ml#weather', face: 'red', big: 'R² 0.996' }
+];
 
 export default function HomePage() {
   return (
-    <motion.div initial="hidden" animate="visible" variants={containerVariants}>
-      <div className="hero-layout">
-        <motion.div variants={itemVariants} style={{ padding: 'clamp(36px, 6vw, 64px) var(--page-pad-x) clamp(28px, 4vw, 40px)' }}>
-          <div style={{ fontSize: '11px', letterSpacing: '.14em', textTransform: 'uppercase', fontWeight: 800, color: 'var(--color-accent-700)' }}>
-            AI &amp; Software Engineer · 3D Generalist
+    <>
+      <section className="hero wrap">
+        <div className="hero-mark">
+          <div className="hero-labels">
+            <span>AI &amp; Software Engineer / 3D Artist</span>
+            <span>2026</span>
           </div>
-          <motion.h1
-            variants={itemVariants}
-            style={{ fontSize: 'clamp(38px, 6.5vw, 84px)', lineHeight: 0.94, letterSpacing: '-.03em', margin: '20px 0 0', maxWidth: '14ch' }}
-          >
-            Muhammad Sultan Abbas
-          </motion.h1>
-          <motion.p
-            variants={itemVariants}
-            style={{ margin: '24px 0 0', maxWidth: '54ch', fontSize: 'clamp(15px, 1.8vw, 17px)', lineHeight: 1.55, textWrap: 'pretty' }}
-          >
-            I build agentic AI pipelines, RAG systems and the full-stack apps around them — and I model and animate in Blender when the day is done. Currently enrolled in Software Engineering at COMSATS, Wah Campus.
-          </motion.p>
-          <motion.div variants={itemVariants} style={{ display: 'flex', gap: '12px', marginTop: '30px', flexWrap: 'wrap' }}>
-            <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-              <Link className="btn btn-primary" href="/3d" style={{ padding: '13px 22px', fontSize: '15px' }}>
-                Explore the 3D work →
-              </Link>
-            </motion.div>
-            <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-              <Link className="btn btn-secondary" href="/agenticai" style={{ padding: '13px 22px', fontSize: '15px' }}>
-                Talk to my agents
-              </Link>
-            </motion.div>
-          </motion.div>
-        </motion.div>
-
-        <motion.figure variants={itemVariants} className="hero-photo-container">
-          <div className="grayscale" style={{ flex: 1, overflow: 'hidden', minHeight: 'clamp(280px, 35vw, 360px)', position: 'relative' }}>
-            <motion.img
-              initial={{ scale: 1.05, opacity: 0.8 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ duration: 0.8, ease: 'easeOut' }}
-              src="/assets/portrait.png"
-              alt="Muhammad Sultan Abbas"
-              style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 20%' }}
-            />
-          </div>
-          <figcaption style={{ margin: 0, padding: '10px 16px', borderTop: '1px solid var(--color-divider)', fontSize: '10px', letterSpacing: '.14em', textTransform: 'uppercase', fontWeight: 800, opacity: 0.5 }}>
-            Islamabad, Pakistan
-          </figcaption>
-        </motion.figure>
-      </div>
-
-      <div style={{ height: '2px', background: 'var(--color-divider)' }}></div>
-
-      <motion.div variants={itemVariants} className="stats-grid-responsive">
-        <div className="stats-grid-item">
-          <div style={{ fontSize: 'clamp(32px, 4.5vw, 42px)', fontWeight: 800, lineHeight: 1 }}>3+</div>
-          <div style={{ fontSize: '10px', letterSpacing: '.14em', textTransform: 'uppercase', fontWeight: 800, opacity: 0.55, marginTop: '6px' }}>
-            Years shipping
-          </div>
+          <h1 aria-label="Portfolio">
+            <span aria-hidden="true">Portf</span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/assets/sultan-stencil.webp" alt="" width={490} height={473} />
+            <span aria-hidden="true">lio</span>
+          </h1>
+          <svg className="hero-arrow" viewBox="0 0 60 90" aria-hidden="true">
+            <path pathLength={1} d="M50 84C22 84 12 62 20 8" />
+            <path pathLength={1} d="M8 24L20 6L33 20" />
+          </svg>
         </div>
-        <div className="stats-grid-item">
-          <div style={{ fontSize: 'clamp(32px, 4.5vw, 42px)', fontWeight: 800, lineHeight: 1 }}>11</div>
-          <div style={{ fontSize: '10px', letterSpacing: '.14em', textTransform: 'uppercase', fontWeight: 800, opacity: 0.55, marginTop: '6px' }}>
-            Projects
-          </div>
-        </div>
-        <div className="stats-grid-item">
-          <div style={{ fontSize: 'clamp(32px, 4.5vw, 42px)', fontWeight: 800, lineHeight: 1 }}>98.5%</div>
-          <div style={{ fontSize: '10px', letterSpacing: '.14em', textTransform: 'uppercase', fontWeight: 800, opacity: 0.55, marginTop: '6px' }}>
-            Best model accuracy
-          </div>
-        </div>
-        <div className="stats-grid-item">
-          <div style={{ fontSize: 'clamp(32px, 4.5vw, 42px)', fontWeight: 800, lineHeight: 1 }}>IBM</div>
-          <div style={{ fontSize: '10px', letterSpacing: '.14em', textTransform: 'uppercase', fontWeight: 800, opacity: 0.55, marginTop: '6px' }}>
-            RAG &amp; Agentic AI cert.
-          </div>
-        </div>
-      </motion.div>
+        <Shapes />
+      </section>
 
-      <div style={{ height: '2px', background: 'var(--color-divider)' }}></div>
+      <section className="intro wrap">
+        <Selection className="intro-photo">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/assets/sultan-standing.webp" alt="Sultan Abbas standing, looking to the side" width={473} height={1500} />
+        </Selection>
 
-      <motion.div variants={itemVariants} className="split-grid-responsive">
-        <div className="split-col-left">
-          <div style={{ fontSize: '10px', letterSpacing: '.14em', textTransform: 'uppercase', fontWeight: 800, opacity: 0.55 }}>
-            Where I am
-          </div>
-          <h3 style={{ margin: '14px 0 10px', fontSize: '23px' }}>COMSATS University, Wah Campus</h3>
-          <p style={{ fontSize: '14px', opacity: 0.8, margin: 0 }}>
-            BS Software Engineering, expected Sept 2028. Active member of the ACM Society. Sophomore coursework, with the rest of my time going into AI/ML projects I pick myself.
+        <div className="intro-text">
+          <h2 className="display">Hello</h2>
+          <p><strong>Hi, I&apos;m {PERSON.name}.</strong></p>
+          <p>
+            I build AI agents and the full-stack apps around them: LangGraph workflows, RAG systems, deployed models and
+            mobile marketplaces. I care about AI that is technically rigorous and useful in practice.
           </p>
-          <div style={{ height: '1px', background: 'var(--color-divider)', margin: '26px 0' }}></div>
-          <div style={{ fontSize: '10px', letterSpacing: '.14em', textTransform: 'uppercase', fontWeight: 800, opacity: 0.55 }}>
-            Certification
-          </div>
-          <h3 style={{ margin: '14px 0 10px', fontSize: '23px' }}>IBM RAG and Agentic AI</h3>
-          <p style={{ fontSize: '14px', opacity: 0.8, margin: '0 0 12px' }}>
-            Professional Certificate, ten courses, Aug 2026 — prompt design, function calling, LangChain orchestration, and multi-agent architectures with CrewAI and LangGraph.
+          <p>
+            I&apos;ve been doing this hands-on for more than three years. Alongside it I work as a freelance 3D artist in
+            Blender, for automotive, tech and cosmetic clients.
           </p>
-          <a
-            href={COURSERA_CERT_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-ghost"
-            style={{ paddingLeft: 0 }}
-          >
-            Verify the certificate →
-          </a>
-        </div>
-        <div className="split-col-right">
-          <div style={{ fontSize: '10px', letterSpacing: '.14em', textTransform: 'uppercase', fontWeight: 800, opacity: 0.55, marginBottom: '14px' }}>
-            What I work with
-          </div>
-          <div style={{ display: 'grid', gridTemplateColumns: '80px minmax(0,1fr)', gap: '14px', padding: '12px 0', borderTop: '1px solid var(--color-divider)' }}>
-            <span style={{ fontSize: '10px', letterSpacing: '.14em', textTransform: 'uppercase', fontWeight: 800, opacity: 0.5, paddingTop: '3px' }}>AI/ML</span>
-            <span style={{ fontSize: '13.5px' }}>LangChain · LangGraph · RAG &amp; Agentic RAG · ANNs, CNNs, RNNs · NLP · Vector DBs · LLM evaluation · MCP</span>
-          </div>
-          <div style={{ display: 'grid', gridTemplateColumns: '80px minmax(0,1fr)', gap: '14px', padding: '12px 0', borderTop: '1px solid var(--color-divider)' }}>
-            <span style={{ fontSize: '10px', letterSpacing: '.14em', textTransform: 'uppercase', fontWeight: 800, opacity: 0.5, paddingTop: '3px' }}>Backend</span>
-            <span style={{ fontSize: '13.5px' }}>Python · FastAPI · REST APIs · Docker · Apache Airflow · Git</span>
-          </div>
-          <div style={{ display: 'grid', gridTemplateColumns: '80px minmax(0,1fr)', gap: '14px', padding: '12px 0', borderTop: '1px solid var(--color-divider)' }}>
-            <span style={{ fontSize: '10px', letterSpacing: '.14em', textTransform: 'uppercase', fontWeight: 800, opacity: 0.5, paddingTop: '3px' }}>Data</span>
-            <span style={{ fontSize: '13.5px' }}>TensorFlow/Keras · Pandas · NumPy · NLTK · spaCy · Tavily · SQL · MongoDB</span>
-          </div>
-          <div style={{ display: 'grid', gridTemplateColumns: '80px minmax(0,1fr)', gap: '14px', padding: '12px 0', borderTop: '1px solid var(--color-divider)' }}>
-            <span style={{ fontSize: '10px', letterSpacing: '.14em', textTransform: 'uppercase', fontWeight: 800, opacity: 0.5, paddingTop: '3px' }}>Frontend</span>
-            <span style={{ fontSize: '13.5px' }}>React · TypeScript · React Native</span>
-          </div>
-          <div style={{ display: 'grid', gridTemplateColumns: '80px minmax(0,1fr)', gap: '14px', padding: '12px 0', borderTop: '1px solid var(--color-divider)' }}>
-            <span style={{ fontSize: '10px', letterSpacing: '.14em', textTransform: 'uppercase', fontWeight: 800, opacity: 0.5, paddingTop: '3px' }}>3D</span>
-            <span style={{ fontSize: '13.5px' }}>Blender — modeling, animation, PBR texturing, lighting, cloth sim · DaVinci Resolve</span>
-          </div>
-          <div style={{ display: 'grid', gridTemplateColumns: '80px minmax(0,1fr)', gap: '14px', padding: '12px 0', borderTop: '1px solid var(--color-divider)', borderBottom: '1px solid var(--color-divider)' }}>
-            <span style={{ fontSize: '10px', letterSpacing: '.14em', textTransform: 'uppercase', fontWeight: 800, opacity: 0.5, paddingTop: '3px' }}>Other</span>
-            <span style={{ fontSize: '13.5px' }}>Java · JavaFX · OOP design · FARM stack · Azure</span>
-          </div>
-        </div>
-      </motion.div>
+          <a className="btn" href={PERSON.cv} download>Download CV</a>
 
-      <div style={{ height: '2px', background: 'var(--color-divider)' }}></div>
-
-      <motion.div variants={itemVariants} style={{ padding: 'clamp(24px, 4vw, 34px) var(--page-pad-x) 46px' }}>
-        <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', marginBottom: '6px' }}>
-          <div style={{ fontSize: '10px', letterSpacing: '.14em', textTransform: 'uppercase', fontWeight: 800, opacity: 0.55 }}>
-            Selected work
-          </div>
-          <Link href="/applications" style={{ fontSize: '12px', fontWeight: 800, textDecoration: 'none' }}>
-            All projects →
-          </Link>
+          <h2>Education</h2>
+          <p><strong>Bachelor of Software Engineering</strong></p>
+          <p>COMSATS University, Wah Campus | Expected Sept 2028</p>
+          <p>Active member of the ACM Society</p>
         </div>
 
-        {[
-          { num: '01', title: 'RapidlyAI', desc: 'full-stack AI marketplace, live in production', stack: 'React · FastAPI · Azure', href: '/applications' },
-          { num: '02', title: 'Bookora', desc: 'multimodal RAG chatbot behind a React Native book app', stack: 'LangGraph · Vector DB', href: '/agenticai' },
-          { num: '03', title: 'Heart Disease Detection', desc: '98.54% accuracy, deployed on the FARM stack', stack: 'scikit-learn · Docker', href: '/ml' },
-          { num: '04', title: 'Blender product work', desc: 'automotive, cosmetic and hard-surface renders for clients', stack: 'Blender · Cycles', href: '/3d' }
-        ].map((item, index, arr) => (
-          <motion.div key={item.num} whileHover={{ x: 6 }} transition={{ duration: 0.2 }}>
-            <Link
-              href={item.href}
-              className="selected-work-item"
-              style={{
-                borderTop: '1px solid var(--color-divider)',
-                borderBottom: index === arr.length - 1 ? '1px solid var(--color-divider)' : 'none'
-              }}
-            >
-              <span style={{ fontSize: '10px', letterSpacing: '.14em', fontWeight: 800, opacity: 0.4 }}>{item.num}</span>
-              <div>
-                <span style={{ fontSize: 'clamp(18px, 2.5vw, 21px)', fontWeight: 800 }}>{item.title}</span>
-                <span style={{ fontSize: '13px', opacity: 0.7 }}> — {item.desc}</span>
+        <div className="intro-side">
+          <div>
+            <h2>Skills</h2>
+            <ul className="skill-icons">
+              {Object.keys(ICONS).map((name) => (
+                <SkillIcon key={name} name={name} />
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h2>Experience</h2>
+            {EXPERIENCE.map((job) => (
+              <div key={job.company} className="job">
+                <h3>{job.dates}</h3>
+                <p><strong>{job.role}</strong></p>
+                <p>{job.company}</p>
               </div>
-              <span className="selected-work-stack" style={{ fontSize: '10px', letterSpacing: '.12em', textTransform: 'uppercase', fontWeight: 800, opacity: 0.5, textAlign: 'right' }}>
-                {item.stack}
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <TornBand className="band-name" cutout={<Bust />}>
+        <div className="marquee" aria-hidden="true">
+          {[0, 1].map((i) => (
+            <div key={i}>
+              <span>Sultan Abbas</span>
+              <Shapes />
+              <span>Sultan Abbas</span>
+              <Shapes />
+            </div>
+          ))}
+        </div>
+      </TornBand>
+
+      <section className="work wrap">
+        <h2 className="display">The work</h2>
+        <div className="polaroids">
+          {WORK.map((w) => (
+            <Link key={w.title} href={w.href} className="polaroid">
+              <span className={`polaroid-face face-${w.face}`}>
+                {w.face === 'photo' ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src="/assets/rapidly.webp" alt="Rapidly.ai home page" width={760} height={633} loading="lazy" />
+                ) : (
+                  <span>{w.big}</span>
+                )}
               </span>
-              <span className="selected-work-arrow" style={{ color: 'var(--color-accent)', fontWeight: 800, textAlign: 'right' }}>→</span>
+              <strong>{w.title}</strong>
+              <span className="polaroid-note">{w.note}</span>
             </Link>
-          </motion.div>
-        ))}
-      </motion.div>
-    </motion.div>
+          ))}
+        </div>
+      </section>
+
+      <section className="toolbox wrap">
+        <div>
+          <h2>Toolbox</h2>
+          <dl>
+            {SKILLS.map((s) => (
+              <div key={s.group}>
+                <dt>{s.group}</dt>
+                <dd>{s.items}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <div>
+          <h2>Certified</h2>
+          <p><strong>{CERTIFICATE.title}</strong></p>
+          <p>{CERTIFICATE.meta}</p>
+          <p>{CERTIFICATE.body}</p>
+          <a className="btn" href={CERTIFICATE.href} target="_blank" rel="noopener noreferrer">Verify the certificate</a>
+          <h2>Languages</h2>
+          <p>English, proficient. Urdu, native.</p>
+        </div>
+      </section>
+    </>
   );
 }

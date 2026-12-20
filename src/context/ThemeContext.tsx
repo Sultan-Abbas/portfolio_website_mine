@@ -13,7 +13,7 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType>({
   theme: 'light',
   toggleTheme: () => {},
-  themeLabel: 'DARK'
+  themeLabel: 'Dark'
 });
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -46,7 +46,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }
   };
 
-  const themeLabel = mounted ? (theme === 'dark' ? 'LIGHT' : 'DARK') : 'DARK';
+  const themeLabel = mounted ? (theme === 'dark' ? 'Light' : 'Dark') : 'Dark';
 
   return (
     <ThemeContext.Provider value={{ theme, toggleTheme, themeLabel }}>

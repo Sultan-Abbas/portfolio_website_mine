@@ -1,7 +1,7 @@
 export const ENV = {
   COURSERA_CERT_URL:
     process.env.NEXT_PUBLIC_COURSERA_CERT_URL ||
-    'https://www.coursera.org/account/accomplishments/specialization/KPB6ASMSLRES',
+    'https://coursera.org/verify/professional-cert/KP66ASMSLRES',
   RAPIDLY_AI_URL:
     process.env.NEXT_PUBLIC_RAPIDLY_AI_URL ||
     'https://www.rapidly-ai.com',
